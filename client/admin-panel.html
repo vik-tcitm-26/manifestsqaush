@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Panel &mdash; Manifest Squash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#080B12;--deep:#0D1120;--surf:#121828;--over:#1A2235;
+  --rule:#252E42;--rule2:#2E3A52;--muted:#5A6680;--mid:#8892A8;
+  --body:#B0BCCC;--light:#D8E0EC;--white:#EEF2F8;
+  --lime:#C8F135;--lime2:#A0C428;
+  --lime-soft:rgba(200,241,53,.07);--lime-pale:rgba(200,241,53,.04);
+  --amber:#F0A030;--red:#E84040;--green:#34C880;
+  --r6:6px;--r8:8px;--r12:12px;--r16:16px;
+}
+html,body{height:100%;overflow:hidden;background:#080B12}
+body{font-family:"DM Sans",sans-serif;color:var(--body);-webkit-font-smoothing:antialiased;font-size:14px}
+
+/* LOGIN */
+#ap-login{position:fixed;inset:0;background:var(--void);display:flex;align-items:center;justify-content:center;padding:1.5rem;z-index:9999}
+.ap-lb{background:var(--surf);border:1px solid var(--rule2);border-radius:var(--r16);padding:2.5rem;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ap-lmark{width:50px;height:50px;background:var(--lime);border-radius:var(--r12);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.ap-ltitle{font-family:"Bebas Neue",sans-serif;font-size:1.6rem;color:var(--white);letter-spacing:.04em;margin-bottom:.2rem}
+.ap-lsub{font-size:12.5px;color:var(--muted);margin-bottom:1.75rem;line-height:1.6}
+.ap-pw-wrap{position:relative;margin-bottom:.75rem}
+#ap-pw{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--rule2);border-radius:var(--r8);font-size:15px;text-align:center;letter-spacing:4px;outline:none;background:var(--over);color:var(--white);transition:border-color .2s;font-family:"DM Sans",sans-serif}
+#ap-pw:focus{border-color:var(--lime)}
+#ap-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem;padding:4px;line-height:1}
+#ap-eye:hover{color:var(--white)}
+#ap-login-btn{width:100%;padding:13px;background:var(--lime);color:var(--void);border:none;border-radius:var(--r8);font-family:"Syne",sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;letter-spacing:.3px}
+#ap-login-btn:hover{background:#d9ff3d}
+#ap-login-err{color:var(--red);font-size:12.5px;margin-top:.6rem;display:none}
+
+/* MAIN APP */
+#ap-app{display:none;height:100vh;flex-direction:column;overflow:hidden}
+
+/* TOPBAR */
+.ap-top{height:56px;background:var(--void);border-bottom:1px solid var(--rule);display:flex;align-items:center;padding:0 1.25rem;gap:10px;flex-shrink:0;z-index:50}
+.ap-tm{width:28px;height:28px;background:var(--lime);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ap-tw{font-family:"Syne",sans-serif;font-size:13px;font-weight:800;color:var(--white)}
+.ap-tw span{color:var(--lime)}
+.ap-tbadge{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--lime);background:var(--lime-soft);border:1px solid rgba(200,241,53,.2);padding:2px 8px;border-radius:3px;font-family:"Syne",sans-serif}
+.ap-tr{margin-left:auto;display:flex;align-items:center;gap:.75rem}
+.ap-tsite{font-size:12px;color:var(--mid);font-family:"Syne",sans-serif;font-weight:700;text-decoration:none;transition:color .2s}
+.ap-tsite:hover{color:var(--lime)}
+#ap-logout-btn{padding:6px 12px;border:1px solid var(--rule2);border-radius:6px;font-family:"Syne",sans-serif;font-size:11.5px;font-weight:700;color:var(--muted);background:none;cursor:pointer;transition:all .2s}
+#ap-logout-btn:hover{border-color:var(--red);color:var(--red)}
+#ap-burger{background:none;border:none;color:var(--white);font-size:1rem;padding:4px;cursor:pointer;display:none}
+
+/* LAYOUT */
+.ap-body{display:flex;flex:1;min-height:0;overflow:hidden}
+
+/* SIDEBAR */
+#ap-sb{width:195px;flex-shrink:0;background:var(--surf);border-right:1px solid var(--rule);overflow-y:auto;display:flex;flex-direction:column}
+#ap-sb::-webkit-scrollbar{width:3px}
+#ap-sb::-webkit-scrollbar-thumb{background:var(--rule2)}
+.ap-sg{padding:.65rem 0}
+.ap-sg+.ap-sg{border-top:1px solid var(--rule)}
+.ap-slbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--muted);padding:.2rem 1rem .3rem;display:block;font-family:"Syne",sans-serif}
+.ap-nb{display:flex;align-items:center;gap:8px;padding:.5rem 1rem;font-size:12.5px;color:var(--mid);border:none;background:none;width:100%;text-align:left;cursor:pointer;transition:all .15s;font-family:"DM Sans",sans-serif}
+.ap-nb:hover{color:var(--white);background:var(--over)}
+.ap-nb.on{color:var(--lime);background:rgba(200,241,53,.06);font-weight:600}
+.ap-nic{font-size:.85rem;width:16px;text-align:center;flex-shrink:0}
+.ap-nc{font-size:10px;color:var(--muted);margin-left:auto;font-family:"Syne",sans-serif;font-weight:700}
+
+/* CONTENT */
+#ap-content-wrap{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+#ap-content-wrap::-webkit-scrollbar{width:5px}
+#ap-content-wrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+#ap-content{flex:1;padding:0}
+
+/* PAGE */
+.ap-ph{padding:1.25rem 1.5rem .85rem;border-bottom:1px solid var(--rule);flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;flex-wrap:wrap;background:var(--void);position:sticky;top:0;z-index:10}
+.ap-pt{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--white);letter-spacing:.04em;line-height:1}
+.ap-pt span{color:var(--lime)}
+.ap-ps{font-size:12px;color:var(--muted);margin-top:2px}
+.ap-pact{display:flex;gap:.4rem;flex-wrap:wrap}
+.ap-pb{padding:1.25rem 1.5rem}
+
+/* STATS */
+.ap-stats{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.ap-stat{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r8);padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem}
+.ap-sn{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--lime);line-height:1}
+.ap-sl{font-size:10px;color:var(--muted);font-family:"Syne",sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+
+/* OV GRID */
+.ap-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.75rem}
+.ap-ovc{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r12);padding:1rem;transition:border-color .15s}
+.ap-ovc:hover{border-color:var(--rule2)}
+.ap-ovic{font-size:1.3rem;margin-bottom:.4rem}
+.ap-ovt{font-family:"Syne",sans-serif;font-size:.8rem;font-weight:700;color:var(--white);margin-bottom:.65rem}
+
+/* BUTTONS */
+.ap-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border:1px solid var(--rule2);border-radius:var(--r8);font-family:"Syne",sans-serif;font-size:11.5px;font-weight:700;color:var(--light);background:var(--over);cursor:pointer;transition:all .15s;white-space:nowrap;text-decoration:none}
+.ap-btn:hover{border-color:var(--lime);color:var(--lime)}
+.ap-btn.primary{background:var(--lime);color:var(--void);border-color:var(--lime)}
+.ap-btn.primary:hover{background:#d9ff3d}
+.ap-btn.warn{color:var(--amber);border-color:rgba(240,160,48,.25)}
+.ap-btn.warn:hover{background:rgba(240,160,48,.08)}
+.ap-btn.del{color:var(--red);border-color:rgba(232,64,64,.25)}
+.ap-btn.del:hover{background:rgba(232,64,64,.08)}
+.ap-btn.sm{padding:5px 9px;font-size:10.5px}
+
+/* ROWS */
+.ap-list{display:flex;flex-direction:column;gap:.35rem}
+.ap-row{display:flex;align-items:center;gap:.65rem;background:var(--surf);border:1px solid var(--rule);border-radius:var(--r8);padding:.65rem .85rem;transition:border-color .15s}
+.ap-row:hover{border-color:var(--rule2)}
+.ap-row.dim{opacity:.4}
+.ap-th{width:38px;height:38px;border-radius:var(--r8);background:var(--over);flex-shrink:0;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:1rem;overflow:hidden}
+.ap-th img{width:100%;height:100%;object-fit:cover}
+.ap-th-i{font-family:"Syne",sans-serif;font-size:.6rem;font-weight:700;color:var(--lime)}
+.ap-ri{flex:1;min-width:0}
+.ap-rn{font-family:"Syne",sans-serif;font-size:.78rem;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-rs{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-ra{display:flex;gap:.25rem;flex-shrink:0}
+.ap-tag{display:inline-flex;align-items:center;padding:2px 6px;border-radius:3px;font-size:9px;font-weight:700;font-family:"Syne",sans-serif;letter-spacing:.5px;white-space:nowrap;margin-right:3px}
+.ap-tag.pub{background:rgba(52,200,128,.1);border:1px solid rgba(52,200,128,.2);color:var(--green)}
+.ap-tag.hid{background:var(--over);border:1px solid var(--rule);color:var(--muted)}
+.ap-tag.feat{background:var(--lime-soft);border:1px solid rgba(200,241,53,.2);color:var(--lime)}
+.ap-tag.reg{background:rgba(200,241,53,.08);border:1px solid rgba(200,241,53,.15);color:var(--lime)}
+
+/* DRAWER */
+#ap-drawer{position:fixed;top:0;right:-620px;bottom:0;width:min(600px,100vw);background:var(--surf);border-left:1px solid var(--rule);z-index:901;display:flex;flex-direction:column;transition:right .28s cubic-bezier(.16,1,.3,1)}
+.ap-dr-hdr{padding:1.1rem 1.4rem;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--void)}
+.ap-dr-ti{font-family:"Syne",sans-serif;font-size:.9rem;font-weight:800;color:var(--white)}
+#ap-dr-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .15s}
+#ap-dr-close:hover{background:var(--over);color:var(--white)}
+#ap-dr-body{flex:1;overflow-y:auto;padding:1.25rem 1.4rem}
+#ap-dr-body::-webkit-scrollbar{width:4px}
+#ap-dr-body::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:2px}
+.ap-dr-ft{padding:.85rem 1.4rem;border-top:1px solid var(--rule);display:flex;gap:.5rem;justify-content:flex-end;flex-shrink:0;background:var(--void)}
+#ap-dr-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900}
+
+/* FORM */
+.ap-fg-grid{display:flex;flex-direction:column;gap:.7rem}
+.ap-f2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ap-fg{display:flex;flex-direction:column;gap:3px}
+.ap-fg label{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--muted);font-family:"Syne",sans-serif}
+.ap-fg input,.ap-fg select,.ap-fg textarea{padding:8px 10px;border:1.5px solid var(--rule2);border-radius:var(--r8);font-family:"DM Sans",sans-serif;font-size:13px;color:var(--white);background:var(--over);outline:none;transition:border-color .2s;width:100%}
+.ap-fg input:focus,.ap-fg select:focus,.ap-fg textarea:focus{border-color:var(--lime)}
+.ap-fg textarea{resize:vertical;min-height:80px}
+.ap-fg select option{background:var(--over)}
+.ap-fph{border:1.5px dashed var(--rule2);border-radius:var(--r8);padding:.85rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;position:relative;transition:all .2s}
+.ap-fph:hover{border-color:var(--lime);background:var(--lime-pale)}
+.ap-fph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.ap-phpr{width:44px;height:44px;border-radius:var(--r8);background:var(--over);background-size:cover;background-position:center;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--muted)}
+.ap-phtx{font-size:11px;color:var(--muted);line-height:1.6}
+.ap-phtx strong{color:var(--lime)}
+
+/* TOGGLE */
+.ap-tgl{display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.3rem 0}
+.ap-tgl-t{width:34px;height:18px;border-radius:9px;background:var(--rule2);position:relative;transition:background .2s;flex-shrink:0}
+.ap-tgl-t.on{background:var(--lime)}
+.ap-tgl-k{position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .18s}
+.ap-tgl-t.on .ap-tgl-k{left:19px}
+
+/* PILLS */
+.ap-pills{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem;border:1.5px solid var(--rule2);border-radius:var(--r8);background:var(--over);min-height:36px;align-items:center;cursor:default}
+.ap-pl{display:inline-flex;align-items:center;gap:3px;background:var(--surf);border:1px solid var(--rule2);border-radius:4px;padding:2px 7px;font-size:11px;font-family:"Syne",sans-serif;font-weight:700;color:var(--body)}
+.ap-plx{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;width:13px;height:13px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.ap-plx:hover{background:var(--red);color:#fff}
+.ap-pladd{background:none;border:none;color:var(--lime);font-size:.7rem;cursor:pointer;padding:0 3px}
+
+/* MISC */
+.ap-toolbar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem}
+.ap-tcat{padding:5px 10px;border:1.5px solid var(--rule);border-radius:var(--r8);font-family:"Syne",sans-serif;font-size:11px;font-weight:700;color:var(--mid);background:var(--over);cursor:pointer;transition:all .15s}
+.ap-tcat.on,.ap-tcat:hover{border-color:var(--lime);color:var(--lime)}
+.ap-note{padding:.65rem .9rem;border-radius:var(--r8);font-size:12.5px;line-height:1.6;margin-bottom:.85rem;background:var(--lime-pale);border:1px solid rgba(200,241,53,.15);color:var(--lime)}
+.ap-note.warn{background:rgba(240,160,48,.06);border-color:rgba(240,160,48,.15);color:var(--amber)}
+.ap-er-row{display:flex;align-items:center;gap:.6rem;background:var(--surf);border:1px solid var(--rule);border-radius:var(--r8);padding:.75rem .9rem;margin-bottom:.45rem;flex-wrap:wrap}
+.ap-er-lbl{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--lime);min-width:130px;font-family:"Syne",sans-serif}
+.ap-er-in{flex:1;min-width:150px;background:var(--over);border:1.5px solid var(--rule2);border-radius:6px;padding:7px 10px;font-size:13px;color:var(--white);outline:none;transition:border-color .2s;font-family:"DM Sans",sans-serif}
+.ap-er-in:focus{border-color:var(--lime)}
+.ap-empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.ap-empty .ap-ei{font-size:2rem;opacity:.3;margin-bottom:.5rem}
+.ap-empty p{font-family:"Syne",sans-serif;font-size:.82rem;font-weight:700;color:var(--mid)}
+
+/* TOAST */
+.ap-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--surf);border:1px solid var(--rule2);border-radius:var(--r8);padding:.8rem 1.2rem;font-family:"Syne",sans-serif;font-size:12.5px;font-weight:700;color:var(--white);box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:9999;transform:translateY(80px);opacity:0;transition:all .28s;pointer-events:none}
+.ap-toast.show{transform:translateY(0);opacity:1}
+.ap-toast.ok{border-color:rgba(52,200,128,.3);color:var(--green)}
+.ap-toast.bad{border-color:rgba(232,64,64,.3);color:var(--red)}
+
+/* DIVLBL */
+.ap-divlbl{font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px;font-family:"Syne",sans-serif;margin:.85rem 0 .5rem}
+.ap-divlbl::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #ap-sb{display:none;position:fixed;top:56px;left:0;bottom:0;z-index:150;width:195px}
+  #ap-sb.open{display:flex}
+  #ap-burger{display:block}
+  .ap-f2{grid-template-columns:1fr}
+  .ap-ov{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+  .ap-pb{padding:.85rem}
+  .ap-ph{padding:1rem .85rem .75rem}
+}
+
+</style>
+<script src="cms-service.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="ap-login">
+  <div class="ap-lb">
+    <div class="ap-lmark">
+      <svg viewBox="0 0 18 18" fill="none" width="22"><path d="M3 14V4l5 5 5-5v10" stroke="#080B12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="ap-ltitle">MANIFEST SQUASH</div>
+    <div class="ap-lsub">Admin Panel &mdash; Authorised access only</div>
+    <div class="ap-pw-wrap">
+      <input type="password" id="ap-pw" placeholder="Password" autocomplete="current-password"/>
+      <button type="button" id="ap-eye" title="Show/hide">&#128065;</button>
+    </div>
+    <button id="ap-login-btn">Access Dashboard</button>
+    <div id="ap-login-err">Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="ap-app">
+
+  <!-- TOPBAR -->
+  <div class="ap-top">
+    <button id="ap-burger">&#9776;</button>
+    <div class="ap-tm"><svg viewBox="0 0 18 18" fill="none" width="16"><path d="M3 14V4l5 5 5-5v10" stroke="#080B12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ap-tw">MANIFEST<span>SQUASH</span></div>
+    <span class="ap-tbadge">CMS</span>
+    <div class="ap-tr">
+      <a href="index.html" target="_blank" class="ap-tsite">View Site &#8594;</a>
+      <button id="ap-logout-btn">Log Out</button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="ap-body">
+
+    <!-- SIDEBAR -->
+    <nav id="ap-sb">
+      <div class="ap-sg">
+        <span class="ap-slbl">Overview</span>
+        <button class="ap-nb on" data-pg="overview"><span class="ap-nic">&#128200;</span>Dashboard</button>
+      </div>
+      <div class="ap-sg">
+        <span class="ap-slbl">People</span>
+        <button class="ap-nb" data-pg="coaches"><span class="ap-nic">&#129309;</span>Coaches &amp; Mentors<span class="ap-nc" id="cnt-coaches"></span></button>
+        <button class="ap-nb" data-pg="volunteers"><span class="ap-nic">&#127775;</span>Volunteers<span class="ap-nc" id="cnt-volunteers"></span></button>
+      </div>
+      <div class="ap-sg">
+        <span class="ap-slbl">Content</span>
+        <button class="ap-nb" data-pg="events"><span class="ap-nic">&#128197;</span>Events<span class="ap-nc" id="cnt-events"></span></button>
+        <button class="ap-nb" data-pg="programs"><span class="ap-nic">&#127942;</span>Programs</button>
+        <button class="ap-nb" data-pg="blog"><span class="ap-nic">&#128221;</span>Blog<span class="ap-nc" id="cnt-blog"></span></button>
+      </div>
+      <div class="ap-sg">
+        <span class="ap-slbl">Network</span>
+        <button class="ap-nb" data-pg="clubs"><span class="ap-nic">&#127968;</span>Partner Clubs<span class="ap-nc" id="cnt-clubs"></span></button>
+        <button class="ap-nb" data-pg="sponsors"><span class="ap-nic">&#128179;</span>Sponsors<span class="ap-nc" id="cnt-sponsors"></span></button>
+      </div>
+      <div class="ap-sg">
+        <span class="ap-slbl">Media</span>
+        <button class="ap-nb" data-pg="videos"><span class="ap-nic">&#127910;</span>Videos<span class="ap-nc" id="cnt-videos"></span></button>
+        <button class="ap-nb" data-pg="gallery"><span class="ap-nic">&#128247;</span>Gallery<span class="ap-nc" id="cnt-gallery"></span></button>
+      </div>
+      <div class="ap-sg">
+        <span class="ap-slbl">Config</span>
+        <button class="ap-nb" data-pg="email"><span class="ap-nic">&#9993;</span>Email Routing</button>
+        <button class="ap-nb" data-pg="settings"><span class="ap-nic">&#9881;</span>Settings</button>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div id="ap-content-wrap">
+      <div id="ap-content"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div id="ap-dr-bg"></div>
+<div id="ap-drawer">
+  <div class="ap-dr-hdr">
+    <div class="ap-dr-ti" id="ap-dr-title">Edit</div>
+    <button id="ap-dr-close">&#x2715;</button>
+  </div>
+  <div id="ap-dr-body"></div>
+  <div class="ap-dr-ft">
+    <button class="ap-btn" id="ap-dr-cancel">Cancel</button>
+    <button class="ap-btn primary" id="ap-dr-save">Save Changes</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="ap-toast" id="ap-toast"></div>
+
+<script>
+var DP=[{"id": "varish", "section": "founding", "name": "Varish Gahlot", "role": "Co-Founder & Initiator", "loc": "New Jersey & Pennsylvania", "photo": "Co-Founder • Initiator - Varish Gahlot", "bio": "Varish Gahlot is a passionate student-athlete and competitive squash player committed to expanding access through squash. As Co-Founder and Initiator, he works closely with coaches, clubs, and volunteers to create pathways for youth from underserved communities.", "tags": ["Co-Founder", "Initiator", "Rating 4.7"], "rating": "4.7", "achievement": null, "extra": null, "badgeCls": "lb", "visible": true}, {"id": "darshika", "section": "founding", "name": "Darshika Gahlot", "role": "Co-Founder & Community Engagement Lead", "loc": "New Jersey & Pennsylvania", "photo": "Co-Founder • Initiator -Darshika Gahlot", "bio": "Darshika Gahlot is a dedicated squash player and 2026 National Runner-Up who actively supports youth sessions, outreach, and community engagement. As Co-Founder and Engagement Lead, she fosters a welcoming environment where young players can build confidence.", "tags": ["Co-Founder", "Community Lead", "Rating 3.32", "2026 Runner-Up"], "rating": "3.32", "achievement": null, "extra": "2026 National Runner-Up", "badgeCls": "lb", "visible": true}, {"id": "lefika", "section": "coaches", "name": "Lefika Ragontse", "role": "Mentor & Coach", "loc": "New Jersey & Maryland", "photo": "Mentor & Coach Lefika Ragontse", "bio": "A former captain of both the Botswana National Team and Trinity College Squash Team, Lefika has coached 16 U.S. Junior National Champions and founded Dread Sports — a growing network of squash facilities focused on mentorship and community engagement.", "tags": ["4× NCAA Champion", "16 Nat. Champs Coached", "Dread Sports Founder"], "rating": null, "achievement": "Four-Time NCAA Champion", "extra": null, "badgeCls": "", "visible": true}, {"id": "asif", "section": "coaches", "name": "Asif Khan", "role": "Mentor & Coach", "loc": "New York", "photo": "Mentor & Coach Asif Khan", "bio": "Born into the legendary Khan family of squash, Asif Khan brings decades of international playing and coaching experience. He spent 14 years coaching elite juniors and professionals in Dubai before joining the Manifest Squash network.", "tags": ["Khan Family Legacy", "14 Yrs Dubai Coaching", "International Competitor"], "rating": null, "achievement": null, "extra": null, "badgeCls": "", "visible": true}, {"id": "faheem", "section": "coaches", "name": "Faheem Khan", "role": "Mentor & Coach", "loc": "Pennsylvania & New Jersey", "photo": "Mentor & Coach Faheem Khan", "bio": "A highly experienced junior development specialist, Faheem has guided athletes to Top-10 U.S. rankings, Junior Championship Tour victories, and international competition through a structured long-term development approach.", "tags": ["Top-10 U.S. Alumni", "Junior Champ Tour", "Long-Term Dev"], "rating": null, "achievement": null, "extra": null, "badgeCls": "", "visible": true}, {"id": "azam", "section": "coaches", "name": "Azam Khan", "role": "Mentor & Coach", "loc": "McLean, Virginia", "photo": "Coach Azam Khan", "bio": "With more than 20 years of international coaching experience, Azam Khan has coached across Pakistan, the Gulf region, Europe, and the United States, developing players from beginners to elite international competitors.", "tags": ["20+ Yrs International", "Certified Coach", "Certified Coach"], "rating": null, "achievement": null, "extra": null, "badgeCls": "", "visible": true}, {"id": "tavneet", "section": "volunteers", "name": "Tavneet Singh Mundra", "role": "Coach & Community Volunteer", "loc": "Pennsylvania & New Jersey", "photo": "Coach Tavneet Singh Mundra", "bio": "Currently competing as a member of the Drexel University squash team, Tavneet has represented India in international events including the World Junior Championships and Asian Junior Championships.", "tags": ["Drexel University", "India World Juniors", "Rating 6.6"], "rating": "6.6", "achievement": null, "extra": null, "badgeCls": "", "visible": true}, {"id": "akif", "section": "volunteers", "name": "Akif Atif Kabir", "role": "Coach & Community Volunteer", "loc": "New Jersey & Pennsylvania", "photo": "Volunteer - Akif Atif Kabir", "bio": "A passionate squash player with several years of experience, Akif actively contributes to youth sessions and community engagement. His support helps create a welcoming environment and makes the game more accessible.", "tags": ["Youth Sessions", "Mentorship", "Rating 4.47"], "rating": "4.47", "achievement": null, "extra": null, "badgeCls": "", "visible": true}, {"id": "kshitij", "section": "volunteers", "name": "Kshitij Minhas", "role": "Coach & Community Volunteer", "loc": "New Jersey & Pennsylvania", "photo": "Volunteer - Kshitij Minhas", "bio": "Kshitij Minhas is a passionate squash player and community volunteer who supports youth sessions, mentorship, and community engagement — helping create a welcoming environment for the next generation.", "tags": ["Youth Development", "Community Volunteer", "Rating 4.37"], "rating": "4.37", "achievement": null, "extra": null, "badgeCls": "", "visible": true}];
+var DC=[{"id": "coppermine", "name": "Coppermine Racquet & Fitness", "abbr": "CPR", "addr": "1420 Clarkview Rd, Baltimore, MD 21209", "phone": "410.823.2500", "courts": "6 Singles Courts", "desc": "Coppermine provides court access and training space that helps expand opportunities for youth from underserved and underrepresented communities to learn, train, and grow within a supportive environment.", "badge": "Partner Club", "visible": true}, {"id": "dreadsports", "name": "DreadSports Squash & Fitness", "abbr": "DS", "addr": "1946 Greenspring Dr, Lutherville Timonium, MD 21093", "phone": "", "courts": "3 Singles Courts", "desc": "DreadSports supports Manifest Squash by providing access to courts and training space, helping create opportunities for young players to experience and grow through the sport.", "badge": "Partner Club", "visible": true}, {"id": "njsquash", "name": "New Jersey Squash Club", "abbr": "NJS", "addr": "11 Princess Road, Lawrence Township, NJ", "phone": "", "courts": "Dedicated Courts", "desc": "New Jersey Squash Club provides court access and development support for the NJ region’s youth squash community through Manifest Squash.", "badge": "Partner Club", "visible": true}, {"id": "sawmill", "name": "Genesis Health — Saw Mill Club East", "abbr": "SAW", "addr": "333 N Bedford Rd, Mt Kisco, NY 10549", "phone": "", "courts": "Squash Courts", "desc": "Genesis Health Saw Mill Club East supports Manifest Squash by providing access to courts and training space for young players to grow through the sport.", "badge": "Partner Club", "visible": true}, {"id": "psa_mclean", "name": "Play Squash Academy — McLean", "abbr": "PSA", "addr": "1472 Chain Bridge Road, McLean, VA 22101", "phone": "", "courts": "Squash Courts", "desc": "Play Squash Academy supports Manifest Squash by providing access to courts and training space, helping expand opportunities for young players from underserved and underrepresented communities to learn, train, and grow within a supportive environment.", "badge": "Partner Club", "visible": true}, {"id": "psa_tysons", "name": "Play Squash Academy — Tysons", "abbr": "PSA", "addr": "8455-L Tyco Rd., Vienna, VA 22182", "phone": "", "courts": "Squash Courts", "desc": "Play Squash Academy supports Manifest Squash by providing access to courts and training space, helping expand opportunities for young players from underserved and underrepresented communities to learn, train, and grow within a supportive environment.", "badge": "Partner Club", "visible": true}, {"id": "psa_regency", "name": "Play Squash Academy — Regency", "abbr": "PSA", "addr": "1800 Old Meadow Road, McLean, VA 22102", "phone": "", "courts": "Squash Courts", "desc": "Play Squash Academy supports Manifest Squash by providing access to courts and training space, helping expand opportunities for young players from underserved and underrepresented communities to learn, train, and grow within a supportive environment.", "badge": "Partner Club", "visible": true}];
+var DE=[{"id": "ev1", "dayLabel": "Open", "time": "Training", "title": "Open Training Session", "venue": "Partner Club / Facility TBC", "meta": "Partner Club TBC · Free · All Levels · Registration Required · Equipment Provided", "status": "register", "btn": "Register", "dim": false, "locShort": "TBC", "freqLabel": "Session", "visible": true}, {"id": "ev2", "dayLabel": "Ages", "time": "10–18", "title": "Leadership & Mentorship Day", "venue": "Partner Club / Facility TBC", "meta": "Partner Facility TBC · Free · Ages 10–18 · Registration Required · Equipment Provided", "status": "register", "btn": "Register", "dim": false, "locShort": "TBC", "freqLabel": "Session", "visible": true}, {"id": "ev3", "dayLabel": "Small", "time": "Groups", "title": "Championship-Level Coaching Clinic", "venue": "Partner Club / Facility TBC", "meta": "Elite Coach TBC · Small Groups · Free · Limited Places · Registration Required", "status": "register", "btn": "Register", "dim": false, "locShort": "TBC", "freqLabel": "Session", "visible": true}, {"id": "ev4", "dayLabel": "Multi", "time": "Day", "title": "Winter Squash Camp", "venue": "Partner Club / Facility TBC", "meta": "Multi-day · Partner Club · Free · All Experience Levels · Equipment Provided", "status": "notify", "btn": "Notify Me", "dim": true, "locShort": "TBC", "freqLabel": "Session", "visible": true}, {"id": "ev5", "dayLabel": "All", "time": "Ages", "title": "Community Squash Day", "venue": "Partner Club / Facility TBC", "meta": "Quarterly · All Ages · Free · All Partner Facilities · Equipment Provided", "status": "notify", "btn": "Notify Me", "dim": false, "locShort": "TBC", "freqLabel": "Session", "visible": true}];
+var DA=[{"id": "b01", "cat": "technique", "icon": "🎯", "title": "The Foundation First: What Every Beginner Needs to Know", "teaser": "Squash rewards those who learn it properly from day one. Before you worry about tactics, power, or fitness, there is a foundation that makes everything else possible.", "min": "7", "body": "<p>The first time most people pick up a squash racket, they do what feels natural — swing like tennis, like badminton, like baseball. For the first five minutes it almost works. Then the ball starts flying into unexpected walls, dying in corners, and refusing to cooperate. This is the moment beginners feel confused. It is also, if they stay, the moment the sport begins to earn their respect.</p><h2>Squash has its own physics</h2><p>The most important thing a beginner can understand is that squash has its own rules, its own demands, and its own rhythm — and almost none of it transfers from other racket sports. The ball is cold and dead when you first pick it up. The walls are part of the game, not the boundary of it. You share a tiny space with your opponent, taking turns hitting into the same front wall. The court is a puzzle solved with movement and placement, not power.</p><h2>The grip: where everything starts</h2><p>Hold the racket as if you are shaking someone's hand. Not strangling it — shaking it. The handle sits diagonally across your palm, fingers wrapped naturally, thumb along the back. This continental grip gives you flexibility to play shots on both sides without rotating your hand. Most beginners grip too tight, especially under pressure. A tight grip kills wrist snap and control. Practice loosening between shots. The racket should feel like an extension of your hand.</p><h2>Feet matter as much as racket</h2><p>Squash is a movement sport as much as a shot sport. The most gifted player struggles if they cannot move efficiently. Good squash movement is quiet, balanced, economical — you should never be crashing into shots. Arrive at the ball early, set your feet, swing with your body rather than lunging with your arm. After every shot, return to the T — the central junction of the service boxes. That is your base. Every court movement begins and ends there.</p><h2>Reading the ball</h2><p>One of the most disorienting things about squash for beginners is that the ball goes where you don't expect. It comes off the back wall. It clings to side walls. Watch the ball all the way to your racket every single time. Watch where it bounces after you hit it. Build a picture of how this ball, in this court, behaves. That understanding becomes instinctive within weeks if you pay attention.</p><h2>Stay patient</h2><p>Squash has a learning curve that feels steep at first and then suddenly opens. Every player who has stayed with it remembers a session — usually within the first few months — when something clicked. The movement, the shot, the rhythm all aligned. And from that moment the sport becomes something different: something you can actually play, not just chase. Get a coach if you can. Play with better players. Ask questions. The sport will give back everything you put in, and then some.</p>"}, {"id": "b02", "cat": "technique", "icon": "👟", "title": "Court Movement & Ghosting: How Champions Train Without a Ball", "teaser": "The best players in the world spend hours on court without ever hitting a shot. Ghosting is the secret behind elite squash movement — and anyone can use it.", "min": "8", "body": "<p>If you watched a serious squash player warm up, you might notice something strange. They move to the front corners, lunge, recover. Split-step, turn, reach to the back corners. Over and over, with no ball, no opponent, no swing. Just movement — clean, deliberate, technically precise movement across the court.</p><p>This is called ghosting. And if you want to understand why some players seem to arrive at every ball with time to spare while others are always rushing and scrambling, ghosting is a large part of the answer.</p><h2>What ghosting actually is</h2><p>Ghosting is the practice of moving to all four corners of the court in a structured sequence, mimicking real game movement without the distraction of a ball. You start at the T, move to a corner with full footwork and a simulated swing, then return to the T before moving to the next corner. It sounds simple. It is physically demanding in a way that surprises most players. After twenty seconds of serious ghosting, your legs are working. After a minute at full intensity, you understand why professional players have extraordinary court coverage.</p><h2>Why the T matters so much</h2><p>The T is not just a comfortable place to stand. From the T, you can reach any shot your opponent plays faster than from any other position on court. Every ghosting drill returns you to the T because that is exactly what you are training your body to do in a match. Players who linger near the back wall after a good drive, or who stay too far forward after a front-court shot, are giving their opponent the entire court to work with. Ghosting trains the habit of returning to the T until it is reflexive.</p><h2>Technical footwork details</h2><p>Good ghosting is not just running to a corner and back. There are specific footwork patterns for each corner. Front corners require a lunge — a long, low step that gets your racket under the ball while keeping your body balanced and recovery instant. Back corners require a different approach: turning into the corner, arriving side-on, and pushing off the back wall in recovery. For the front forehand, step through with your right foot. For the front backhand, step across with your left. Racket arm and lead foot move simultaneously.</p><h2>Building ghosting into training</h2><p>Start with two corners at a time. Once each movement feels comfortable, begin combining them. Work for 30-second intervals with 30 seconds of rest. The most valuable addition: a training partner calling corners randomly. This trains reaction time and forces you to read a direction signal — much closer to what actually happens in a match, where your opponent's swing is your first cue for where the ball is going.</p>"}, {"id": "b03", "cat": "gear", "icon": "🎾", "title": "Squash Gear Explained: What You Actually Need and What You Can Skip", "teaser": "The market is full of options and the marketing is convincing. Here is an honest guide to squash equipment for players at every level.", "min": "6", "body": "<p>Walk into a squash pro shop and you will encounter a wall of rackets, specialty balls, court shoes, bags, dampeners, and eyewear — all presented as essential. Some of it is. Here is an honest breakdown of what actually matters.</p><h2>The racket: the most personal decision</h2><p>Squash rackets range from roughly 100 to 160 grams and come in three categories: power, control, and all-round. For beginners, all-round is almost always the right choice — it forgives mishits, rewards improving technique, and will not hold you back until you are playing at a genuinely advanced level. Resist the temptation to buy the most expensive racket available. A player with good technique and a mid-range racket will consistently beat a player with poor technique and a top-of-the-line frame. What matters is weight and balance. If a racket feels heavy after twenty minutes, it is probably too heavy for you right now.</p><h2>The ball: it matters more than most people realize</h2><p>Squash balls come in different speeds indicated by colored dots. The double yellow dot is the professional ball — it requires significant heat from the game to become playable, which means beginners can feel like they are hitting a rock. Use a single yellow, red, or blue dot ball instead. These generate less heat requirement and bounce more consistently at lower skill levels. Using the wrong ball is one of the most common ways beginners create frustrating experiences of the sport.</p><h2>Shoes: non-negotiable</h2><p>If there is one non-negotiable piece of equipment, it is proper court shoes. Running shoes have wrong soles — they can damage surfaces and do not provide the lateral support squash demands. On a squash court, you are constantly moving sideways, lunging, and changing direction at speed. Court shoes have gum rubber soles that grip without marking, reinforced lateral walls for support, and a low profile for stability in lunges. Buy the best pair you can afford and replace them when the sole wears down.</p><h2>Eyewear: required, not optional</h2><p>Squash is a sport where a ball, racket, or opponent's elbow can reach your face at high speed in a tiny space. Eye injuries in squash, while relatively rare, can be serious and permanent. Protective squash eyewear is inexpensive, not uncomfortable once you are used to it, and provides protection that ordinary glasses do not. Many facilities require eyewear for juniors as standard. Wear it. Always.</p><h2>What you can skip for now</h2><p>Specialist grips, dampeners, vibration absorbers, and specialist bags are optional — especially early on. A replacement overgrip is worth having once the original wears smooth. Beyond that, focus on developing your game before spending money on accessories that will not meaningfully affect your performance at this stage.</p>"}, {"id": "b04", "cat": "technique", "icon": "📐", "title": "Understanding the Squash Court: Walls, Lines, and Why Every Inch Matters", "teaser": "The squash court looks simple from outside the glass. Step inside and start playing seriously, and you discover a deeply geometric space designed to reward intelligence.", "min": "6", "body": "<p>A standard squash court is 6.4 metres wide and 9.75 metres long. The front wall has three horizontal lines: the tin at the bottom, the service line in the middle, and the out-of-court line at the top. The side walls and back wall have their own out-of-court lines, and the floor has service boxes and a short line that define where serves must land. That is the structure. The geometry inside it is endlessly rich.</p><h2>The tin: the squash net</h2><p>The tin sits 48cm from the floor on the front wall. It makes a distinctive sound when struck — hence the expression \"going into the tin.\" Like the net in tennis, it is the boundary that punishes shots played too low. Unlike a tennis net, it runs along the wall rather than across the court, and the skill of squash is about playing above it while keeping the ball tight enough to the wall to be unattackable.</p><h2>The T: the most important real estate</h2><p>The T is the central junction of the service box lines on the floor. From the T, you can reach any shot played by your opponent with the fewest steps. It is the optimal recovery position after every shot, and controlling the T — positioning yourself there while forcing your opponent to move away from it — is one of the fundamental strategic objectives in squash. Good players return to the T after every shot. Elite players make their opponent work as hard as possible not to return to the T.</p><h2>The side walls: your most underused allies</h2><p>New players often ignore the side walls, treating them as obstacles. But in squash, the side walls are an integral part of the game. A ball played tight along the side wall — almost scraping it — is extremely difficult to return because your opponent cannot get their racket between the ball and the wall for a full swing. The back corners, where back wall and side wall meet, are among the hardest positions from which to play an attacking shot. Consistently driving the ball into these corners puts your opponent in one of the most difficult positions in squash.</p><h2>The geometry of angles</h2><p>Every squash shot that hits a wall at an angle will leave that wall at the same angle in the opposite direction — the angle of incidence equals the angle of reflection, just as with light off a mirror. This simple geometric principle governs where every ball goes after every shot. Developing an intuitive feel for these angles is what separates players who place the ball deliberately from those who hope for the best. Spend solo time hitting at different angles to the front wall and observing where the ball ends up. This understanding will become instinctive within months of focused practice.</p>"}, {"id": "b05", "cat": "technique", "icon": "📋", "title": "Squash Rules Simplified: Everything You Need to Play Your First Match", "teaser": "The rules of squash have a reputation for being complicated. But they are built on a simple foundation, and understanding them transforms your experience of the sport.", "min": "5", "body": "<p>Both players take turns hitting a rubber ball against the front wall, above the tin and below the out-of-court line. The ball can hit the side walls and back wall during play, but must always reach the front wall without bouncing on the floor first. You lose a point if the ball bounces twice before you reach it, if your shot hits the tin or goes out, or if you fail to return the ball to the front wall. That is the game at its essence.</p><h2>Scoring</h2><p>Modern squash uses Point-a-Rally (PAR) scoring to 11 points. Either player can score on any rally, regardless of who served — the same system used in badminton. Games are typically best of five, with players switching ends between games. If a game reaches 10-10, the receiver chooses to play to 11 or 12 — and whichever is chosen, the player must win by two clear points.</p><h2>Serving</h2><p>The player who wins the first rally chooses to serve first. To serve: have at least one foot inside the service box, hit the ball directly to the front wall between the service line and the out-of-court line, and have the ball land in the opposite back quarter of the court on its first bounce. Unlike tennis, there is only one serve in squash. A fault costs you the point immediately.</p><h2>Lets and strokes</h2><p>Because both players share the court simultaneously, the rules include provisions for interference. A let means the rally is replayed — no point awarded. A stroke means the non-offending player wins the point immediately. A let is awarded when a player is genuinely impeded but would not clearly have won the rally. A stroke is awarded when interference occurs on a ball that would have been a winner, or when the interference creates an injury risk. Both players are entitled to a full, unobstructed swing at the ball. If your opponent is in the way of your swing, you are entitled to ask for a let. Understanding your right to a full swing is essential.</p><h2>Freedom of swing</h2><p>This is the principle behind most let and stroke decisions. Players who crowd the T aggressively sometimes create interference not by blocking the ball but by blocking the swing. Your right to a full swing is protected by the rules, and enforcing that right — calmly, clearly, without frustration — is part of becoming a complete squash player.</p>"}, {"id": "b06", "cat": "fitness", "icon": "💪", "title": "Fitness for Squash: The Training Your Body Actually Needs", "teaser": "Squash is one of the most physically demanding sports on earth. Here is how to build the specific fitness foundation that lets you play it at your best.", "min": "9", "body": "<p>A competitive squash match can burn over 1,000 calories per hour and requires extraordinary combinations of speed, endurance, agility, strength, and coordination. The fitness demands of squash are uniquely holistic, and training specifically for them is what separates players who get better from players who just get tired.</p><h2>What squash actually demands</h2><p>Squash is an interval sport — bursts of explosive, multi-directional movement separated by short recovery periods. A rally can last from two seconds to two minutes, and you may play fifty or sixty rallies in a single game. Your cardiovascular system needs both the anaerobic capacity to explode through a long rally and the aerobic base to recover quickly between rallies. Both matter. Neglecting either limits your game significantly.</p><h2>Building your aerobic base</h2><p>The aerobic base is your engine — the foundation on which all other squash fitness sits. Players with a strong aerobic base recover faster between rallies, maintain their movement quality later in matches, and make clearer tactical decisions when tired. Three to four sessions per week of steady-state running at a conversational pace will build your aerobic base over six to eight weeks of consistent training. Cycling and swimming work equally well if you need lower-impact alternatives.</p><h2>Interval training</h2><p>Intervals train the specific demand of squash — the ability to work hard, recover briefly, and work hard again, repeatedly, without degrading your movement quality. A simple protocol: six sets of 400-metre runs at 80-85% of maximum effort, with 90 seconds of walking recovery between sets. For squash-specific intervals, court ghosting at high intensity — 40 seconds of maximum-effort ghosting followed by 20 seconds of rest, repeated eight to ten times — is one of the most effective conditioning tools available.</p><h2>Strength: the underrated foundation</h2><p>Most squash players underestimate how much strength matters. Not bodybuilder strength — functional strength in the legs, core, and shoulder girdle that allows you to execute technically correct shots from difficult positions without breaking down under fatigue. Prioritize single-leg exercises that mimic the demands of court movement: lunges, split squats, single-leg Romanian deadlifts. Add core work — planks, rotational movements — that builds the stability your swing depends on. Two strength sessions per week alongside on-court training makes a significant difference.</p><h2>A practical weekly structure</h2><p>For a developing squash player: two to three court sessions, one or two strength sessions, one interval run, and daily mobility work. Rest is as important as training — it is during recovery that adaptation happens. Sleep, hydration, and nutrition are training decisions as much as exercise choice.</p>"}, {"id": "b07", "cat": "mindset", "icon": "🧠", "title": "Mental Endurance: How Champions Stay Composed When Everything Goes Wrong", "teaser": "The physical battle in squash is real. But the mental battle — the one happening inside your own head — is often the one that decides the match.", "min": "8", "body": "<p>Every squash player has had the experience of being physically capable of winning a match and losing it anyway. Not because their shots stopped working. Not because their fitness gave out. Because something invisible, internal, and impossible to point to on any training plan just wasn't there. The mental side of squash is not a secondary concern. For players who have the physical tools to compete, it is often the primary one.</p><h2>The mental demands of squash</h2><p>Squash is a game of continuous decision-making under physical pressure, compressed into a tiny shared space with nowhere to hide. Every rally demands a rapid sequence of reads: where is my opponent, where is the ball going, what is the right shot, how much space do I have? These decisions are made in fractions of a second, often while you are lunging at full extension, and the quality of those decisions under fatigue and pressure separates good players from great ones.</p><h2>The single point: the most important mental principle</h2><p>One of the most powerful mental frameworks in squash — used explicitly by coaches at the highest level — is the concept of the single point. At any moment in a match, the only point that matters is the next one. Not the game score. Not the match score. Not the point you just lost or the brilliant winner you just hit. The next point. This sounds simple. In practice, it is genuinely hard. Human beings are wired to think about context — what came before, what it means, what is at stake. Squash rewards the player who can disengage from all of that and bring full attention back to the only thing that can be influenced: the next rally.</p><h2>Dealing with momentum shifts</h2><p>Every squash match has momentum — stretches where one player seems to be winning every point. When momentum is against you, the worst thing you can do is speed up. Many players, when losing several points in a row, start rushing — serving faster, hitting before they are ready, moving reactively rather than proactively. This compounds the problem. When momentum shifts against you, slow down deliberately. Take the maximum time allowed between points. Bounce the ball before serving. Breathe. Reset. This is not stalling — it is the legitimate use of the pause between rallies to interrupt a momentum pattern that is working against you.</p><h2>Building mental toughness</h2><p>Mental toughness in squash is built the same way physical fitness is — through deliberate, consistent training. Play practice matches where you deliberately put yourself in pressure situations. Ask a training partner to simulate specific score lines. Reflect after losses on what mental patterns cost you points — not the technical shots, but the emotional decisions. Over time, this reflection builds the self-awareness that is the foundation of mental resilience.</p>"}, {"id": "b08", "cat": "fitness", "icon": "🧘", "title": "Recovery, Stretching, and Injury Prevention: Staying Healthy for the Long Game", "teaser": "The best investment a squash player can make is staying healthy. Here is an honest guide to keeping your body capable of what the sport demands.", "min": "7", "body": "<p>Ask any squash player who has been sidelined by injury what they wish they had done differently, and the answer is almost always the same: stretched more, recovered better, listened to their body earlier. The gap between players who stay healthy and those who don't is almost entirely about habits outside the court.</p><h2>The most common squash injuries and why they happen</h2><p>Ankle sprains are the most common acute injury in squash. The combination of rapid directional changes, narrow spaces, and occasional wall contact creates real ankle risk. Proper court shoes, adequate ankle flexibility, and situational awareness are the three most effective preventions. Knee injuries — particularly patellar tendinopathy — develop from repetitive lunging without adequate strength and flexibility in the surrounding muscles. Shoulder injuries typically develop from overuse in players who train hard without adequate recovery or who have tight chest and shoulder muscles restricting their swing.</p><h2>Before you play: the warm-up that actually matters</h2><p>A proper squash warm-up is not static stretching — it is dynamic movement that gradually raises your heart rate and prepares your joints for the demands of the game. Ten minutes of dynamic warm-up: leg swings forward and sideways (10 each per leg), hip circles (10 each direction), arm circles, lateral shuffles across the court (5 lengths), high knees and butt kicks (2 court lengths each), and slow deliberate lunges into each corner.</p><h2>After you play: the stretching that actually helps</h2><p>Static stretching after play — when muscles are warm — is where flexibility improvements are made. Hold each stretch for 45 to 60 seconds and breathe into it. Prioritize: hip flexor stretch (lunge position, 60 seconds each side), hamstring stretch (seated, reaching toward foot), calf stretch (against wall, heel down, 45 seconds), shoulder cross-body stretch, thoracic rotation, and quad stretch.</p><h2>Sleep: the most undervalued recovery tool</h2><p>Everything your body repairs after training happens during sleep. Connective tissue regenerates. Glycogen stores refill. Neurological patterns consolidate. A player who trains consistently but sleeps five hours a night is not recovering — they are accumulating fatigue. Seven to nine hours of quality sleep per night is not a luxury for a developing athlete. It is training.</p><h2>When to stop</h2><p>The single most important injury-prevention skill in squash is knowing when to stop. Playing through sharp joint pain, a pulling muscle sensation, or discomfort that worsens during a session is not toughness — it is poor risk management. Most serious overuse injuries begin as small discomforts that were ignored. When something feels genuinely wrong, stop and seek professional advice.</p>"}, {"id": "b09", "cat": "fitness", "icon": "🍎", "title": "Nutrition for Squash: Fuelling a High-Performance Body", "teaser": "What you eat before, during, and after squash directly affects how you perform, how quickly you recover, and how consistently you can train. Here is what actually matters.", "min": "7", "body": "<p>Squash is one of the most physically demanding sports in the world, and the body that plays it well needs genuine, thoughtful nutrition — not supplements and shortcuts, but real food, adequate hydration, and an understanding of what your body needs at each stage.</p><h2>What a squash player's body actually needs</h2><p>Squash is primarily fuelled by carbohydrates. The explosive, high-intensity efforts of a competitive match draw heavily on glycogen — the stored form of carbohydrate in your muscles and liver. A player who is glycogen-depleted will feel it clearly: heavy legs, slowing movements, decision-making that deteriorates faster than it should. Maintaining adequate carbohydrate intake is not optional for players who want to train and compete consistently.</p><p>Protein is the building block of muscle repair. After every hard session, the micro-damage in your muscles begins to repair — and it needs protein to do so efficiently. Twenty to thirty grams of quality protein within 90 minutes of finishing a session significantly accelerates this process. Eggs, chicken, fish, legumes, and dairy all serve the purpose well — no specialist supplements required.</p><h2>Before a session</h2><p>A meal 90 minutes to two hours before a session should be moderate in carbohydrates, low in fat, and moderate in protein. Grilled chicken with rice and vegetables, pasta with a light sauce, or toast with eggs. Avoid high-fat meals close to play — fat slows gastric emptying and causes discomfort during intense exercise. For sessions that fall less than an hour after eating, a small snack — banana, dates, a sports drink — provides a quick energy top-up.</p><h2>During a session: hydration above all else</h2><p>A squash court is hot and enclosed. Dehydration of as little as 2% of body weight demonstrably reduces both physical performance and cognitive function — which in squash means slower movement and worse tactical decisions. Sip water between games and throughout longer training sessions. For sessions lasting over 90 minutes, an electrolyte drink provides sodium and potassium replacement that plain water does not.</p><h2>After a session: the recovery window</h2><p>The 30 to 90 minutes after a hard session are the most critical nutritional window for recovery. Your muscles are primed to absorb nutrients and begin repair. A combination of carbohydrates (to replenish glycogen) and protein (to begin muscle repair) taken during this window speeds recovery noticeably. Rice and chicken, a protein shake with a banana, or Greek yogurt with fruit all work well.</p>"}, {"id": "b10", "cat": "mindset", "icon": "🎯", "title": "Solo Training and the Discipline of Practicing Alone", "teaser": "Some of the most important progress in squash happens when there is no opponent, no coach, and no one watching. Here is how to use solo court time well.", "min": "6", "body": "<p>There is a particular kind of squash player who never improves beyond a certain level despite playing regularly. They hit with the same partners, run the same game patterns, make the same mistakes — and because they are competing rather than practicing, those mistakes never get fixed. Then there is the player who books court time alone, identifies specific technical issues in their game, and builds them painstakingly, one shot at a time, in the quiet of an empty court. These players improve at a different rate entirely.</p><h2>What solo training is actually for</h2><p>Solo court time serves a different purpose than match play and even coached sessions. In a match, you are making decisions under pressure and working with whatever tools you have. In a solo session, you are extending those tools — rebuilding techniques, automating patterns, and creating the physical memory of shots that you want to be able to call on automatically when the match is on the line. In a match, you cannot afford to think consciously about your swing. It needs to happen automatically. Solo training is how you build that memory.</p><h2>The boast-drive combination: the foundation of solo practice</h2><p>Hit a boast — a shot into the side wall that travels to the front wall and dies low in the front corner. Walk to the front corner. Hit a straight drive back down the wall. Walk to where the drive lands, hit another boast. Repeat. At first this feels slow and mechanical. That is exactly the point. You are ingraining the mechanics of two essential shots at a pace that allows you to focus on technique rather than reaction. Over weeks of practice, the mechanics become automatic. Then you can start varying the pace, the angle, the pace of movement between shots.</p><h2>Straight drives: the most important shot to practice</h2><p>The straight drive down the wall — keeping the ball tight to the side wall, landing just past the service box, dying in the back corner — is the bread and butter of squash. Not glamorous. The basis of everything. Practice it on both sides until your arm is tired. Then practice it some more. The player who can consistently hit a tight straight drive has a weapon that is genuinely difficult to attack under pressure.</p><h2>Setting intentions before solo sessions</h2><p>The most common mistake in solo training is aimlessness. Before every solo session, decide what you are working on. Not five things — one thing, maybe two. \"Today I am working on my backhand straight drive until it consistently lands in the back quarter.\" That specificity, maintained for 45 minutes, creates more improvement than three hours of unfocused hitting.</p>"}, {"id": "b11", "cat": "community", "icon": "🌱", "title": "Youth, Squash, and the Quiet Power of a Sport That Believes in You", "teaser": "What happens to a young person who is handed a racket and told this court belongs to them? More than most people realize — and it starts on the very first day.", "min": "7", "body": "<p>There is a moment that coaches who work with young, first-time squash players describe in remarkably similar terms. It is the moment — sometimes in the first session, sometimes after three or four — when something shifts in a young player's body language. The shoulders drop from their ears. The expression changes from defensive uncertainty to something more focused, more present. They are not thinking about what they look like, or what people think, or whether they belong here. They are thinking about the ball. This moment is what community squash initiatives like Manifest Squash are built around.</p><h2>What squash gives young people that other sports sometimes don't</h2><p>Squash is a sport of extraordinary individual accountability. You cannot hide in a team. There is no one to blame for a missed shot, no position to retreat to when pressure is on. On a squash court, you are alone with your decisions, your movement, your mental state — and those decisions have immediate, visible consequences. This accountability, in the right environment, is not frightening. It is clarifying. Many young players discover something on a squash court that they struggle to find elsewhere: a clear, honest feedback loop between effort, focus, and outcome.</p><p>The sport also builds a particular kind of social confidence — not the performance of confidence, but the quieter, more durable version that comes from knowing you can handle pressure. Players who have competed in squash have sat in the fifth game with everything on the line and found a way to play the next point. That experience does not stay on the court.</p><h2>The community dimension</h2><p>Squash has always been a sport with a strong social fabric — players who know each other, who watch each other's matches, who maintain relationships through the shared language of the game for decades. This community is genuinely warm, and when it is opened up to young people from backgrounds historically excluded from it, the impact is disproportionate. To be welcomed into a community of people who have something in common with you, who know how hard the sport is, who remember their own first sessions — that is a form of belonging that is hard to manufacture and impossible to fake.</p><h2>The leadership dimension</h2><p>The young people who develop furthest in initiatives like Manifest Squash do not just become better squash players. They become more confident communicators. More comfortable with discomfort. More capable of setting goals and working toward them with discipline over time. They learn to lose and come back. They learn to win without complacency. They learn to show up, consistently, for something they believe in. These are leadership qualities. They show up in college applications, in interviews, in the moments that define early careers.</p>"}, {"id": "b12", "cat": "community", "icon": "♛", "title": "The Value of Squash as a Sport: Why This Game Is Worth Your Life", "teaser": "Squash is not just a game. For the people who play it seriously, it is a framework for living. And the evidence for this runs deeper than most people know.", "min": "8", "body": "<p>People who play squash seriously tend to have a particular quality about them. A kind of quiet, self-directed intensity. A comfort with pressure. An ability to reset after setbacks that people who know them sometimes remark on without knowing exactly where it comes from. It comes from the court. From the thousands of hours on the court that shaped the person they became.</p><h2>Squash as a laboratory for life skills</h2><p>Every squash match is a compressed experiment in the qualities that determine success outside sport. Decision-making under pressure: you have a fraction of a second to choose a shot in every rally, and the wrong decision costs you immediately. Emotional regulation: you can be angry after losing a point or a disputed let, but anger on court is almost always counterproductive. Patience and strategy: the player who waits for the right opportunity, who does not force the game, who builds their attacks intelligently, wins more often than the one who plays brilliantly and impulsively.</p><p>These qualities do not transfer automatically from the court to other areas of life — but the experience of developing them in the high-stakes, compressed context of a squash match creates a reference point. A memory of having done it before. And memory of competence, once established, has a remarkable tendency to generalize.</p><h2>The college pathway</h2><p>Squash has a unique relationship with selective universities in the United States and internationally. Many of the country's most prestigious institutions — Ivy League schools, small liberal arts colleges, competitive universities — maintain robust squash programmes and actively recruit squash players. For a young player with genuine competitive ability, squash can open academic doors that might otherwise remain closed. This reflects the genuine alignment between the values squash develops and the values universities seek: a student who has trained consistently, competed with discipline and resilience, and demonstrated the personal organization required to balance athletics and academics at a serious level.</p><h2>The international dimension</h2><p>Squash is genuinely international in a way that most American sports are not. The PSA World Tour takes players to competitions across five continents. The culture of the sport connects players from Pakistan to Egypt, from England to the United States, from Malaysia to South Africa, through a shared language of play. For young players who engage with squash seriously, the sport offers a pathway into an international community that is both accessible and deeply enriching.</p><h2>The lifelong dimension</h2><p>Perhaps the most compelling thing about squash is that you can play it your entire life. The skills developed early — tactical thinking, court sense, movement efficiency — sustain play at an enjoyable level long after the explosive athleticism of youth has passed. A sport you can play for sixty years, in countries all over the world, with people from every background, that makes you healthier, smarter, and more resilient in the process — this is not just a game. It is a lifelong investment in who you become.</p>"}, {"id": "b13", "cat": "mindset", "icon": "⚡", "title": "Match Preparation and Mindset: What the Hours Before a Match Actually Decide", "teaser": "The outcome of a squash match is often determined before the first serve. Here is how to approach match preparation with the intentionality it deserves.", "min": "7", "body": "<p>Every competitive squash player eventually learns that the hours before a match matter — not in any superstitious sense, but in the practical sense that what you do, eat, think, and feel in the lead-up to competition directly affects your physical readiness and mental state when the first serve is hit. Match preparation is a skill, and like all skills in squash, it improves with deliberate attention.</p><h2>The night before</h2><p>The night before a match, the most important things are sleep and nutrition — in that order. No tactical preparation or visualization exercise will compensate for arriving at a competition on five hours of sleep and an empty stomach. Eight hours the night before a match is more valuable than almost any other preparation you can do. Eat a normal, familiar dinner. This is not the time to experiment with new foods or try a protocol you read about online. Familiar food, adequate carbohydrates, a normal evening routine. Routine calms the nervous system, which is already primed to over-activate as competition approaches.</p><h2>On the day of a match</h2><p>Eat a real meal two to three hours before competition — something you have eaten before matches before, that you know sits well, and that provides adequate carbohydrates and protein. In the 30 to 60 minutes before a match, a small snack (banana, dates, sports drink) provides a final energy top-up without digestive risk. Hydrate consistently throughout the day. Small, regular amounts of water throughout the day are far more effective than large volumes immediately before play.</p><h2>The warm-up</h2><p>A proper physical warm-up should take 15 to 20 minutes and progress from low-intensity dynamic movement through increasing intensity. Arrive at the first rally with your heart rate elevated, joints mobile, and reflexes sharp — not exhausted before the match begins. The mental warm-up is equally important and often neglected. Find five to ten quiet minutes to do nothing but focus. Breathe slowly and deliberately. Recall matches where you played well and the specific feelings associated with that state. Remind yourself of the tactical approach you have decided on. Arrive at the court not as someone hoping for a good performance but as someone who has prepared for one.</p><h2>During the match: adjusting in real time</h2><p>Matches rarely go exactly as prepared. Be ready to adapt. If your tactical plan is not working, change one element at a time — not everything simultaneously. Between games, use the 90-second interval actively: towel off, drink water, breathe, and ask yourself one honest question: what adjustment will give me the best chance in this next game? Then commit to it fully until the last point is played.</p>"}, {"id": "b14", "cat": "gear", "icon": "🎾", "title": "Choosing Your First Squash Racket: An Honest Guide", "teaser": "The market is full of options and convincing marketing. Here is what actually matters when choosing your first squash racket — and what you can safely ignore.", "min": "5", "body": "<p>The squash racket market has a problem that affects almost every sport: significant gap between what marketing copy describes and what actually makes a difference for most players. Lightweight frames. Aerodynamic throat designs. Power zones and sweet spots. Much of this language is real in its specifics and irrelevant in its application to players who are not competing at an elite level.</p><h2>Weight: the most important factor</h2><p>Squash rackets range from approximately 90 to 170 grams. For most developing players, a racket in the 120 to 145 gram range offers the best balance between control and maneuverability. The single most reliable test: after 20 minutes of hitting, does your wrist or forearm feel strained? If it does, the racket is likely too heavy. Discomfort is feedback. Listen to it.</p><h2>Balance: head-heavy vs head-light</h2><p>A head-heavy racket generates more power from less swing. A head-light racket gives more control and maneuverability, requiring the player to generate their own power through technique. For beginners, a slightly head-heavy or evenly balanced racket is more forgiving. For experienced players who have developed good technique and want more control, a head-light frame offers significant advantages.</p><h2>String tension</h2><p>Factory stringing on most rackets comes at around 24-28 lbs. Lower tensions (24 lbs and below) give a larger sweet spot and more power — better for beginners. Higher tensions (28+ lbs) give more control and feedback — better for advanced players with the technique to use it. Visit a stringer, explain your level, and ask for a recommendation specific to your game.</p><h2>What to ignore</h2><p>Graphite composition percentages. Aerodynamic frame geometries. Named \"technologies\" in the throat or beam. These are differentiators at the very highest level of competitive play. For club and developing players, the physical feel of the racket in your hand matters infinitely more than any specification. Go to a squash pro shop, not an online retailer. Hold rackets. Swing them. Ask to demo. Describe your level honestly. Buy the racket that feels like part of your arm.</p>"}, {"id": "b15", "cat": "community", "icon": "🚪", "title": "What It Means to Open a Door: The Real Impact of Community Squash", "teaser": "Community squash initiatives change individual lives. But the impact goes further than that — and understanding why is essential to understanding what Manifest Squash is building.", "min": "8", "body": "<p>There is a question that gets asked about community sports initiatives: does it actually work? Does providing access to squash — a sport with an expensive history and an exclusive reputation — genuinely change things for young people from backgrounds where that sport was never offered? The answer, based on years of evidence from programmes like SquashBusters, Urban Squash, and dozens of community initiatives around the world, is unambiguous: yes. It works. And it works in ways that ripple outward in ways that are genuinely hard to fully account for.</p><h2>The direct impact: what happens to young players</h2><p>The most direct impact of community squash is on the individual young people who participate. Research consistently shows measurable improvements in academic engagement, self-reported confidence, disciplinary outcomes, and long-term educational attainment among participants in sustained community squash programmes. These are not marginal effects — they are meaningful, documented, and replicable across different populations and geographies. The combination of physical challenge, skill development, social connection, mentorship relationships, and the experience of setting and achieving goals through consistent effort creates conditions for growth that are unusually comprehensive. The court becomes a classroom, and what is learned there transfers.</p><h2>The ripple impact: what happens to the sport</h2><p>Community squash initiatives do not just change individual young people. They change the sport. Every junior player who enters squash through a community programme and goes on to compete, coach, or stay involved diversifies a sport that has historically been homogeneous. They bring new perspectives, new playing styles, and new energy. They become role models for the next wave of young players from similar backgrounds who see, for the first time, someone who looks like them playing a sport they might otherwise have written off as not for them. A sport that grows its talent base by accessing the entire population rather than a privileged fraction of it will find better players, develop better coaches, and build a more vibrant competitive culture over time.</p><h2>The vision worth building toward</h2><p>The long-term vision of community squash — the one that initiatives like Manifest Squash are building toward, one session at a time — is a squash world that looks like the world it exists within. Diverse. Dynamic. Genuinely open. Where the barriers between talent and access have been replaced by coaches who showed up, clubs that opened their doors, and young people who discovered that this sport was waiting for them all along. That is what it means to open a door. Not just for one young person, in one session. But for a generation of young players who will, in time, open more doors themselves. That is what it means to Manifest.</p>"}];
+var DV=[{"id": "v1", "ytid": "7gtkwDIxO6A", "title": "10 Points Ghosting Drill", "desc": "A full 10-point ghosting sequence for court coverage and movement conditioning. Used in every Manifest Squash training session.", "cat": "Training", "credits": "Manifest Squash / SquashGhostingX", "visible": true}, {"id": "v2", "ytid": "U52zeGOXJvw", "title": "6 Points Ghosting Drill", "desc": "A focused 6-point ghosting drill to build T-position efficiency and recovery. Ideal for players at every level building court awareness.", "cat": "Training", "credits": "Manifest Squash / SquashGhostingX", "visible": true}, {"id": "v3", "ytid": "WXNJNci6hfo", "title": "10 Points Ghosting — Advanced", "desc": "Advanced variation of the 10-point sequence. Alternate angles and footwork patterns for court coverage under match conditions.", "cat": "Development", "credits": "Manifest Squash / SquashGhostingX", "visible": true}, {"id": "v4", "ytid": "j5CypiAZpoc", "title": "6 Points Ghosting — Match Focus", "desc": "Match-focused variation of the 6-point drill. Sharper turns and recovery timing that builds the precise movement used in competitive play.", "cat": "Development", "credits": "Manifest Squash / SquashGhostingX", "visible": true}];
+
+var K={people:'ms_people_v1',clubs:'ms_clubs_v1',events:'ms_events_v1',
+  blog:'ms_blog_v1',videos:'ms_videos_v1',sponsors:'ms_sponsors_v1',
+  gallery:'ms_gallery_v1',programs:'ms_programs_v1'};
+/* PASSWORD IS HARDCODED — no localStorage read, cannot be corrupted */
+/* ── Service resolver — maps K keys to ManifestCMS services ── */
+function _svc(key) {
+  var map = {
+    people:   ManifestCMS.people,
+    clubs:    ManifestCMS.clubs,
+    events:   ManifestCMS.events,
+    blog:     ManifestCMS.blog,
+    videos:   ManifestCMS.videos,
+    sponsors: ManifestCMS.sponsors,
+    gallery:  ManifestCMS.gallery,
+    programs: ManifestCMS.programs,
+  };
+  return (typeof ManifestCMS !== 'undefined' && map[key]) ? map[key] : null;
+}
+
+var PW='manifest2026';
+var DEF='contact@manifestsquash.org';
+var _pg='overview',_saveFn=null,_photo=null,_bFilter='all',_toastT;
+
+/* ── Data ─────────────────────────────────────────── */
+function dbLoad(key){
+  /* Delegates to ManifestCMS service layer */
+  try {
+    var svc = _svc(key);
+    if (svc) return svc.getAll();
+  } catch(e) {}
+  /* Fallback: direct localStorage read */
+  try {
+    var raw = localStorage.getItem(K[key]);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return [];
+}
+function dbSave(key,data){
+  /* Delegates to ManifestCMS service layer */
+  try {
+    var svc = _svc(key);
+    if (svc) { svc.replaceAll(data); return; }
+  } catch(e) {}
+  /* Fallback: direct localStorage write */
+  try { localStorage.setItem(K[key], JSON.stringify(data)); } catch(e) { toast('Storage error',true); }
+}
+function dbProgs(){
+  try{var s=localStorage.getItem(K.programs);if(s)return JSON.parse(s);}catch(e){}
+  return [{id:'p1',num:'01',title:'Foundation Programme',eyebrow:'Introduction \u00b7 All Levels',
+    desc:'Introduction to squash \u2014 grip, swing, movement, discipline.',
+    pills:['Ages 8+','Free','Equipment Provided','Registration Required'],visible:true},
+   {id:'p2',num:'02',title:'Skills Development',eyebrow:'Technical \u00b7 Structured',
+    desc:'Technical refinement, structured training, competitive introduction.',
+    pills:['Ages 10+','Free','Registration Required'],visible:true},
+   {id:'p3',num:'03',title:'Mentorship & Guidance',eyebrow:'One-on-One \u00b7 Long-Term',
+    desc:'Structured mentorship by world-class coaches. Life skills and strategy.',
+    pills:['Ages 10\u201321','Ongoing','Application Required'],visible:true},
+   {id:'p4',num:'04',title:'Elite Coaching Clinics',eyebrow:'Elite \u00b7 Small Groups',
+    desc:'Championship-level training in small groups.',
+    pills:['Small Groups','Free','Limited Places','Registration Required'],visible:true},
+   {id:'p5',num:'05',title:'Tournament Exposure',eyebrow:'Competitive \u00b7 Real Tournaments',
+    desc:'Structured pathways to compete in real squash tournaments.',
+    pills:['Competitive','Tournament Entry','Application Required'],visible:true},
+   {id:'p6',num:'06',title:'Competitive Skills Clinic',eyebrow:'Match Play \u00b7 Tactical',
+    desc:'Match play focus, tactical development, tournament preparation.',
+    pills:['Match Play','Tactics','Registration Required'],visible:true},
+   {id:'p7',num:'07',title:'Performance Programme',eyebrow:'Advanced \u00b7 College Pathways',
+    desc:'Advanced training, college pathways, elite coaching access.',
+    pills:['Advanced Level','Application Required'],visible:true},
+   {id:'p8',num:'08',title:'Ambassador Programme',eyebrow:'Give Back \u00b7 Lead',
+    desc:'Advanced players who give back \u2014 mentoring the next cohort.',
+    pills:['Ages 16\u201321','Leadership','Community'],visible:true}];
+}
+
+/* ── Auth ─────────────────────────────────────────── */
+function doLogin(){
+  var pw=G('ap-pw').value;
+  if(pw===PW){
+    sessionStorage.setItem('ap_auth','1');
+    G('ap-login').style.display='none';
+    G('ap-app').style.display='flex';
+    G('ap-pw').value='';
+    G('ap-login-err').style.display='none';
+    initCMS();
+  } else {
+    G('ap-login-err').style.display='block';
+    G('ap-pw').select();
+  }
+}
+function doLogout(){
+  sessionStorage.removeItem('ap_auth');
+  G('ap-app').style.display='none';
+  G('ap-login').style.display='flex';
+}
+
+/* ── Helpers ──────────────────────────────────────── */
+function G(id){return document.getElementById(id);}
+function GV(id){var e=G(id);return e?e.value.trim():'';}
+function toast(msg,bad){
+  var t=G('ap-toast');
+  t.textContent=(bad?'\u2717 ':'\u2713 ')+msg;
+  t.className='ap-toast show'+(bad?' bad':' ok');
+  clearTimeout(_toastT);
+  _toastT=setTimeout(function(){t.className='ap-toast';},2500);
+}
+function openDrawer(title,html,fn){
+  G('ap-dr-title').textContent=title;
+  G('ap-dr-body').innerHTML=html;
+  _saveFn=fn; _photo=null;
+  G('ap-drawer').style.right='0';
+  G('ap-dr-bg').style.display='block';
+  setTimeout(function(){var f=document.querySelector('#ap-dr-body input,#ap-dr-body select');if(f)f.focus();},60);
+}
+function closeDrawer(){
+  G('ap-drawer').style.right='-620px';
+  G('ap-dr-bg').style.display='none';
+  _saveFn=null; _photo=null;
+}
+function pickPhoto(inp,prevId){
+  var file=inp.files[0];if(!file)return;
+  if(file.size>8*1024*1024){toast('Max 8MB',true);return;}
+  var r=new FileReader();
+  r.onload=function(e){
+    _photo=e.target.result;
+    var el=G(prevId);
+    if(el){el.style.backgroundImage="url('"+e.target.result+"')";el.innerHTML='';}
+  };
+  r.readAsDataURL(file);
+}
+function drawPills(pills,cid){
+  var el=G(cid);if(!el)return;
+  el.innerHTML=pills.map(function(p,i){
+    return '<span class="ap-pl">'+p
+      +'<button class="ap-plx" data-cid="'+cid+'" data-i="'+i+'">\u00d7</button></span>';
+  }).join('')+'<button class="ap-pladd" data-cid="'+cid+'">\u002b Add</button>';
+  el.onclick=function(e){
+    var b=e.target,c2=b.dataset.cid;if(!c2)return;
+    if(b.classList.contains('ap-plx')){
+      var ps=getpills(c2);ps.splice(+b.dataset.i,1);drawPills(ps,c2);
+    } else if(b.classList.contains('ap-pladd')){
+      var v=prompt('Pill text:');
+      if(v&&v.trim()){var ps2=getpills(c2);ps2.push(v.trim());drawPills(ps2,c2);}
+    }
+  };
+}
+function getpills(cid){
+  return Array.from(document.querySelectorAll('#'+cid+' .ap-pl')).map(function(s){
+    return s.firstChild.textContent.trim();
+  });
+}
+function mkTgl(id,on,lbl){
+  return '<label class="ap-tgl" data-tgl="'+id+'">'
+    +'<div class="ap-tgl-t'+(on?' on':'')+'" id="tgl-'+id+'"><div class="ap-tgl-k"></div></div>'
+    +'<span style="font-size:12.5px;color:var(--body)">'+lbl+'</span></label>';
+}
+function isTgl(id){var el=G('tgl-'+id);return el?el.classList.contains('on'):false;}
+function setCnt(id,n){var e=G(id);if(e)e.textContent=n||'';}
+function updateCounts(){
+  var pp=dbLoad('people');
+  setCnt('cnt-coaches',  pp.filter(function(p){return p.section!=='volunteers'&&p.visible!==false;}).length);
+  setCnt('cnt-volunteers',pp.filter(function(p){return p.section==='volunteers'&&p.visible!==false;}).length);
+  setCnt('cnt-events',   dbLoad('events').filter(function(e){return e.visible!==false;}).length);
+  setCnt('cnt-blog',     dbLoad('blog').filter(function(a){return a.visible!==false;}).length);
+  setCnt('cnt-clubs',    dbLoad('clubs').filter(function(c){return c.visible!==false;}).length);
+  setCnt('cnt-sponsors', dbLoad('sponsors').length);
+  setCnt('cnt-videos',   dbLoad('videos').filter(function(v){return v.visible!==false;}).length);
+  setCnt('cnt-gallery',  dbLoad('gallery').length);
+}
+function goto(pg){
+  _pg=pg;
+  document.querySelectorAll('.ap-nb').forEach(function(b){b.classList.toggle('on',b.dataset.pg===pg);});
+  renderPage(pg);
+  if(window.innerWidth<=768)G('ap-sb').classList.remove('open');
+}
+
+/* ── Row builders ─────────────────────────────────── */
+function pRow(p){
+  var v=p.visible!==false;
+  var th=p.photoSrc
+    ?'<div class="ap-th" style="background-image:url('+JSON.stringify(p.photoSrc)+');background-size:cover;background-position:center"></div>'
+    :'<div class="ap-th ap-th-i">'+((p.name||'?').split(' ').map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase())+'</div>';
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +th+'<div class="ap-ri"><div class="ap-rn">'+p.name+'</div><div class="ap-rs">'+(p.role||'')+'</div></div>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="pe" data-id="'+p.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="pt" data-id="'+p.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="pd" data-id="'+p.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function eRow(e){
+  var v=e.visible!==false;
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +'<div class="ap-th" style="font-size:1.1rem">\u{1F4C5}</div>'
+    +'<div class="ap-ri"><div class="ap-rn">'+e.title+'</div><div class="ap-rs">'+(e.venue||'')+'</div></div>'
+    +'<span class="ap-tag reg">'+e.status+'</span>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="ee" data-id="'+e.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="et" data-id="'+e.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="ed" data-id="'+e.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function pgRow(p){
+  var v=p.visible!==false;
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +'<div class="ap-th ap-th-i" style="font-family:Bebas Neue,sans-serif;font-size:1.1rem;color:var(--lime)">'+p.num+'</div>'
+    +'<div class="ap-ri"><div class="ap-rn">'+p.title+'</div><div class="ap-rs">'+p.eyebrow+'</div></div>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="prge" data-id="'+p.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="prgt" data-id="'+p.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'</div></div>';
+}
+function aRow(a){
+  var v=a.visible!==false,f=a.featured===true;
+  var th=a.headerImg
+    ?'<div class="ap-th" style="background-image:url('+JSON.stringify(a.headerImg)+');background-size:cover"></div>'
+    :'<div class="ap-th" style="font-size:1rem">\u{1F4DD}</div>';
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +th+'<div class="ap-ri"><div class="ap-rn">'+a.title+'</div><div class="ap-rs">'+(a.cat||'')+' \u00b7 '+(a.min||5)+'min</div></div>'
+    +(f?'<span class="ap-tag feat">FEAT</span>':'')
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Published':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="ae" data-id="'+a.id+'">\u270e</button>'
+    +'<button class="ap-btn sm" data-a="af" data-id="'+a.id+'">\u2b50</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="at" data-id="'+a.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="ad" data-id="'+a.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function cRow(c){
+  var v=c.visible!==false;
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +'<div class="ap-th ap-th-i">'+(c.abbr||'CLB')+'</div>'
+    +'<div class="ap-ri"><div class="ap-rn">'+c.name+'</div><div class="ap-rs">'+c.addr+'</div></div>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="ce" data-id="'+c.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="ct" data-id="'+c.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="cd" data-id="'+c.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function spRow(s){
+  var v=s.visible!==false;
+  var th=s.logo
+    ?'<div class="ap-th" style="background-image:url('+JSON.stringify(s.logo)+');background-size:contain;background-repeat:no-repeat;background-color:var(--over)"></div>'
+    :'<div class="ap-th" style="font-size:1rem">\u{1F4B3}</div>';
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +th+'<div class="ap-ri"><div class="ap-rn">'+s.name+'</div><div class="ap-rs">'+(s.tier||'Sponsor')+'</div></div>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="spe" data-id="'+s.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="spt" data-id="'+s.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="spd" data-id="'+s.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function vRow(v){
+  var vis=v.visible!==false;
+  return '<div class="ap-row'+(vis?'':' dim')+'">'
+    +'<div class="ap-th"><img src="https://img.youtube.com/vi/'+v.ytid+'/mqdefault.jpg" style="width:100%;height:100%;object-fit:cover" loading="lazy"/></div>'
+    +'<div class="ap-ri"><div class="ap-rn">'+v.title+'</div><div class="ap-rs">'+v.ytid+' \u00b7 '+v.cat+'</div></div>'
+    +'<span class="ap-tag '+(vis?'pub':'hid')+'">'+(vis?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +'<button class="ap-btn sm" data-a="ve" data-id="'+v.id+'">\u270e</button>'
+    +'<button class="ap-btn sm '+(vis?'warn':'')+'" data-a="vt" data-id="'+v.id+'">'+(vis?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="vd" data-id="'+v.id+'">\u2715</button>'
+    +'</div></div>';
+}
+function gRow(p){
+  var v=p.visible!==false;
+  var th=p.src
+    ?'<div class="ap-th" style="background-image:url('+JSON.stringify(p.src)+');background-size:cover"></div>'
+    :'<div class="ap-th" style="font-size:1rem">\u{1F4F7}</div>';
+  return '<div class="ap-row'+(v?'':' dim')+'">'
+    +th+'<div class="ap-ri"><div class="ap-rn">'+p.title+'</div><div class="ap-rs">'+(p.cat||'')+' · '+(p.caption||'')+'</div></div>'
+    +'<span class="ap-tag '+(v?'pub':'hid')+'">'+(v?'Visible':'Hidden')+'</span>'
+    +'<div class="ap-ra">'
+    +('<button class="ap-btn sm" data-a="ge" data-id="'+p.id+'">✎</button>')
+    +'<button class="ap-btn sm '+(v?'warn':'')+'" data-a="gt" data-id="'+p.id+'">'+(v?'Hide':'Show')+'</button>'
+    +'<button class="ap-btn sm del" data-a="gd" data-id="'+p.id+'">\u2715</button>'
+    +'</div></div>';
+}
+
+/* ── Form helpers ─────────────────────────────────── */
+function fi(l,id,v,ph,t){
+  return '<div class="ap-fg"><label>'+l+'</label>'
+    +'<input type="'+(t||'text')+'" id="'+id+'" value="'+(v||'').replace(/"/g,'&quot;')+'" placeholder="'+(ph||'')+'"/></div>';
+}
+function ft(l,id,v){
+  return '<div class="ap-fg"><label>'+l+'</label>'
+    +'<textarea id="'+id+'">'+( (v||'').replace(/<\/textarea>/gi,'&lt;/textarea&gt;') )+'</textarea></div>';
+}
+function fs(l,id,opts,cur){
+  return '<div class="ap-fg"><label>'+l+'</label><select id="'+id+'">'
+    +opts.map(function(o){var v=Array.isArray(o)?o[0]:o,lb=Array.isArray(o)?o[1]:o;
+      return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+lb+'</option>';}).join('')
+    +'</select></div>';
+}
+function fph(l,pid,src){
+  var st=src?'background-image:url('+JSON.stringify(src)+');background-size:cover':'';
+  return '<div class="ap-fg"><label>'+l+'</label>'
+    +'<div class="ap-fph" data-prev="'+pid+'">'
+    +'<input type="file" accept="image/*" class="ap-file-inp" />'
+    +'<div class="ap-phpr" id="'+pid+'" style="'+st+'">'+(!src?'\u{1F4F7}':'')+'</div>'
+    +'<div class="ap-phtx">Click to upload \u00b7 <strong>Max 8MB</strong></div>'
+    +'</div></div>';
+}
+function renderPage(pg){
+  var el=G('ap-content');if(!el)return;
+  var h='';
+  if(pg==='overview'){
+    var pp=dbLoad('people'),ev=dbLoad('events'),ar=dbLoad('blog'),cl=dbLoad('clubs');
+    h='<div class="ap-ph"><div class="ap-pt">DASH<span>BOARD</span></div></div>'
+     +'<div class="ap-pb"><div class="ap-stats">'
+     +'<div class="ap-stat"><div class="ap-sn">'+pp.filter(function(p){return p.visible!==false;}).length+'</div><div class="ap-sl">People</div></div>'
+     +'<div class="ap-stat"><div class="ap-sn">'+ev.filter(function(e){return e.visible!==false;}).length+'</div><div class="ap-sl">Events</div></div>'
+     +'<div class="ap-stat"><div class="ap-sn">'+ar.filter(function(a){return a.visible!==false;}).length+'</div><div class="ap-sl">Articles</div></div>'
+     +'<div class="ap-stat"><div class="ap-sn">'+cl.length+'</div><div class="ap-sl">Clubs</div></div>'
+     +'</div>'
+     +'<div class="ap-ov">'
+     +[['coaches','\u{1F91D}','Coaches'],['volunteers','\u{1F31F}','Volunteers'],
+       ['events','\u{1F4C5}','Events'],['programs','\u{1F3C6}','Programs'],
+       ['blog','\u{1F4DD}','Blog'],['clubs','\u{1F3E0}','Clubs'],
+       ['sponsors','\u{1F4B3}','Sponsors'],['videos','\u{1F3B5}','Videos'],
+       ['gallery','\u{1F4F7}','Gallery'],['email','\u2709','Email']].map(function(s){
+       return '<div class="ap-ovc"><div class="ap-ovic">'+s[1]+'</div>'
+         +'<div class="ap-ovt">'+s[2]+'</div>'
+         +'<button class="ap-btn sm primary" data-a="go" data-pg="'+s[0]+'">Manage</button></div>';
+     }).join('')
+     +'</div></div>';
+
+  } else if(pg==='coaches'||pg==='volunteers'){
+    var iV=pg==='volunteers';
+    var pp2=dbLoad('people').filter(function(p){return iV?p.section==='volunteers':p.section!=='volunteers';});
+    h='<div class="ap-ph"><div class="ap-pt">'+(iV?'VOLUNTEERS':'COACHES')+'</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="pa" data-sec="'+(iV?'volunteers':'coaches')+'">+ Add</button></div></div>'
+     +'<div class="ap-pb"><div class="ap-list">'+pp2.map(pRow).join('')+'</div></div>';
+
+  } else if(pg==='events'){
+    var evs=dbLoad('events');
+    h='<div class="ap-ph"><div class="ap-pt">EVENTS</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="eadd">+ Add</button></div></div>'
+     +'<div class="ap-pb"><div class="ap-list">'+evs.map(eRow).join('')+'</div></div>';
+
+  } else if(pg==='programs'){
+    var prgs=dbProgs();
+    h='<div class="ap-ph"><div class="ap-pt">PROGRAMS</div>'
+     +'<div class="ap-pact"><button class="ap-btn" data-a="prgsreset">Reset Defaults</button></div></div>'
+     +'<div class="ap-pb"><div class="ap-list">'+prgs.map(pgRow).join('')+'</div></div>';
+
+  } else if(pg==='blog'){
+    var arts=dbLoad('blog');
+    var cats=[];arts.forEach(function(a){if(a.cat&&cats.indexOf(a.cat)<0)cats.push(a.cat);});
+    var filt=_bFilter==='all'?arts:arts.filter(function(a){return a.cat===_bFilter;});
+    h='<div class="ap-ph"><div class="ap-pt">BLOG</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="aadd">+ Add</button></div></div>'
+     +'<div class="ap-pb">'
+     +'<div class="ap-toolbar"><button class="ap-tcat'+(_bFilter==='all'?' on':'')+'" data-a="bc" data-v="all">All</button>'
+     +cats.map(function(c){return '<button class="ap-tcat'+(_bFilter===c?' on':'')+'" data-a="bc" data-v="'+c+'">'+c+'</button>';}).join('')
+     +'</div>'
+     +'<div class="ap-list">'+filt.map(aRow).join('')+'</div></div>';
+
+  } else if(pg==='clubs'){
+    var cls=dbLoad('clubs');
+    h='<div class="ap-ph"><div class="ap-pt">PARTNER CLUBS</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="cadd">+ Add</button></div></div>'
+     +'<div class="ap-pb"><div class="ap-list">'+cls.map(cRow).join('')+'</div></div>';
+
+  } else if(pg==='sponsors'){
+    var sps=dbLoad('sponsors');
+    h='<div class="ap-ph"><div class="ap-pt">SPONSORS</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="spadd">+ Add</button></div></div>'
+     +'<div class="ap-pb">'+(sps.length?'<div class="ap-list">'+sps.map(spRow).join('')+'</div>'
+       :'<div class="ap-empty"><div class="ap-ei">\u{1F4B3}</div><p>No sponsors yet. Click + Add.</p></div>')+'</div>';
+
+  } else if(pg==='videos'){
+    var vids=dbLoad('videos');
+    h='<div class="ap-ph"><div class="ap-pt">VIDEOS</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="vadd">+ Add</button></div></div>'
+     +'<div class="ap-pb"><div class="ap-list">'+vids.map(vRow).join('')+'</div></div>';
+
+  } else if(pg==='gallery'){
+    var gal=dbLoad('gallery');
+    h='<div class="ap-ph"><div class="ap-pt">GALLERY</div>'
+     +'<div class="ap-pact"><button class="ap-btn primary" data-a="gadd">+ Upload</button></div></div>'
+     +'<div class="ap-pb">'+(gal.length?'<div class="ap-list">'+gal.map(gRow).join('')+'</div>'
+       :'<div class="ap-empty"><div class="ap-ei">\u{1F4F7}</div><p>No photos yet.</p></div>')+'</div>';
+
+  } else if(pg==='email'){
+    var fids=['events','player','coach','club','volunteer','equipment','sponsorship','general'];
+    var fn2={'events':'Event Reg','player':'Player','coach':'Coach/Mentor','club':'Partner Club',
+             'volunteer':'Volunteer','equipment':'Equipment','sponsorship':'Sponsorship','general':'General'};
+    h='<div class="ap-ph"><div class="ap-pt">EMAIL ROUTING</div></div>'
+     +'<div class="ap-pb"><div class="ap-note">Leave blank for default: '+DEF+'</div>'
+     +fids.map(function(fid){
+       return '<div class="ap-er-row"><div class="ap-er-lbl">'+fn2[fid]+'</div>'
+         +'<input type="email" class="ap-er-in" id="er-'+fid+'" value="'+(ManifestCMS.settings.getEmailRoute(fid)||'')+'" placeholder="'+DEF+'"/>'
+         +'<button class="ap-btn primary sm" data-a="ersave" data-fid="'+fid+'">Save</button></div>';
+     }).join('')+'</div>';
+
+  } else if(pg==='settings'){
+    h='<div class="ap-ph"><div class="ap-pt">SETTINGS</div></div>'
+     +'<div class="ap-pb">'
+     +'<div class="ap-note">Admin password: <strong>manifest2026</strong> (hardcoded, always works)</div>'
+     +'<div class="ap-note warn" style="margin-top:.5rem">If login stopped working: open <a href="reset-admin.html" style="color:var(--lime)">reset-admin.html</a> in your browser to clear corrupted data, then log in with manifest2026.</div>'
+     +'<div class="ap-divlbl" style="margin-top:1.5rem">Danger Zone</div>'
+     +'<div class="ap-er-row"><div class="ap-er-lbl">Reset All Content</div>'
+     +'<button class="ap-btn del" data-a="resetall">Reset everything to defaults</button></div>'
+     +'</div>';
+  }
+  el.innerHTML=h;
+  updateCounts();
+}
+
+/* ══ CRUD ══════════════════════════════════════════ */
+/* PEOPLE */
+function pForm(p,sec){
+  var s=p?p.section:(sec||'coaches');
+  var sOpts=[['founding','Founding Team'],['coaches','Coach / Mentor'],['volunteers','Volunteer']];
+  return '<div class="ap-fg-grid">'
+    +'<div class="ap-f2">'+fi('Name *','pf-n',p?p.name:'','Full name')+fs('Section','pf-s',sOpts,s)+'</div>'
+    +fi('Role','pf-r',p?p.role||'':'','e.g. Mentor & Coach')
+    +fi('Location','pf-l',p?p.loc||'':'','City, State')
+    +ft('Bio','pf-b',p?p.bio||'':'')
+    +'<div class="ap-f2">'+fi('Rating','pf-rat',p?p.rating||'':'','e.g. 4.7')+fi('Achievement','pf-ach',p?p.achievement||'':'','e.g. 4x NCAA Champion')+'</div>'
+    +fi('Tags (comma separated)','pf-tags',p?(p.tags||[]).join(', '):'','Co-Founder, Rating 4.7')
+    +fph('Profile Photo','pf-prev',p?p.photoSrc:null)
+    +mkTgl('pf-vis',!p||p.visible!==false,'Visible on website')
+    +'</div>';
+}
+function pAdd(sec){
+  openDrawer('Add Person',pForm(null,sec),function(){
+    var n=GV('pf-n');if(!n){toast('Name required',true);return;}
+    var pp=dbLoad('people');
+    pp.push({id:'p_'+Date.now(),section:GV('pf-s'),name:n,role:GV('pf-r'),
+      loc:GV('pf-l'),bio:GV('pf-b'),rating:GV('pf-rat')||null,
+      achievement:GV('pf-ach')||null,
+      tags:GV('pf-tags').split(',').map(function(t){return t.trim();}).filter(Boolean),
+      photoSrc:_photo||null,visible:isTgl('pf-vis')});
+    dbSave('people',pp);toast('Person added');closeDrawer();goto(_pg);updateCounts();
+  });
+}
+function pEdit(id){
+  var pp=dbLoad('people'),p=pp.find(function(x){return x.id===id;});if(!p)return;
+  openDrawer('Edit: '+p.name,pForm(p),function(){
+    var n=GV('pf-n');if(!n){toast('Name required',true);return;}
+    p.section=GV('pf-s');p.name=n;p.role=GV('pf-r');p.loc=GV('pf-l');p.bio=GV('pf-b');
+    p.rating=GV('pf-rat')||null;p.achievement=GV('pf-ach')||null;
+    p.tags=GV('pf-tags').split(',').map(function(t){return t.trim();}).filter(Boolean);
+    p.visible=isTgl('pf-vis');if(_photo)p.photoSrc=_photo;
+    dbSave('people',pp);toast('Saved');closeDrawer();goto(_pg);updateCounts();
+  });
+}
+function pToggle(id){
+  var pp=dbLoad('people'),p=pp.find(function(x){return x.id===id;});
+  if(p){p.visible=p.visible===false;dbSave('people',pp);
+    toast((p.visible?'Now visible':'Now hidden')+': '+p.name);goto(_pg);updateCounts();}
+}
+function pDel(id){
+  if(!confirm('Delete this person permanently?'))return;
+  dbSave('people',dbLoad('people').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto(_pg);updateCounts();
+}
+/* EVENTS */
+function eForm(e){
+  var stOpts=[['register','Register'],['notify','Notify Me']];
+  return '<div class="ap-fg-grid">'
+    +fi('Title *','ef-t',e?e.title:'','Event title')
+    +fi('Venue','ef-v',e?e.venue||'':'','Partner Facility TBC')
+    +'<div class="ap-f2">'+fi('Day Label','ef-dl',e?e.dayLabel||'':'','Open, Ages...')+fi('Time Label','ef-tl',e?e.time||'':'','Training, 10-18...')+'</div>'
+    +'<div class="ap-f2">'+fs('Mode','ef-s',stOpts,e?e.status:'register')+fi('Button Text','ef-bt',e?e.btn||'Register':'Register','Register')+'</div>'
+    +fi('Details (meta)','ef-m',e?e.meta||'':'','Free \u00b7 All Levels \u00b7 Registration Required')
+    +mkTgl('ef-vis',!e||e.visible!==false,'Visible')
+    +'</div>';
+}
+function eAdd(){
+  openDrawer('Add Event',eForm(null),function(){
+    var t=GV('ef-t');if(!t){toast('Title required',true);return;}
+    var evs=dbLoad('events');
+    evs.push({id:'ev_'+Date.now(),title:t,venue:GV('ef-v'),dayLabel:GV('ef-dl'),
+      time:GV('ef-tl'),status:GV('ef-s'),btn:GV('ef-bt')||'Register',
+      meta:GV('ef-m'),freqLabel:'Session',locShort:'TBC',visible:isTgl('ef-vis')});
+    dbSave('events',evs);toast('Event added');closeDrawer();goto('events');updateCounts();
+  });
+}
+function eEdit(id){
+  var evs=dbLoad('events'),e=evs.find(function(x){return x.id===id;});if(!e)return;
+  openDrawer('Edit: '+e.title.slice(0,30),eForm(e),function(){
+    var t=GV('ef-t');if(!t){toast('Title required',true);return;}
+    e.title=t;e.venue=GV('ef-v');e.dayLabel=GV('ef-dl');e.time=GV('ef-tl');
+    e.status=GV('ef-s');e.btn=GV('ef-bt')||'Register';e.meta=GV('ef-m');e.visible=isTgl('ef-vis');
+    dbSave('events',evs);toast('Saved');closeDrawer();goto('events');
+  });
+}
+function eToggle(id){
+  var evs=dbLoad('events'),e=evs.find(function(x){return x.id===id;});
+  if(e){e.visible=e.visible===false;dbSave('events',evs);
+    toast((e.visible?'Visible':'Hidden')+': '+e.title);goto('events');updateCounts();}
+}
+function eDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('events',dbLoad('events').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('events');updateCounts();
+}
+/* PROGRAMS */
+function prgEdit(id){
+  var ps=dbProgs(),p=ps.find(function(x){return x.id===id;});if(!p)return;
+  openDrawer('Edit: '+p.title,
+    '<div class="ap-fg-grid">'
+    +'<div class="ap-f2">'+fi('Number','pg-n',p.num,'01')+fi('Title *','pg-t',p.title,'')+'</div>'
+    +fi('Eyebrow','pg-e',p.eyebrow||'','')
+    +ft('Description','pg-d',p.desc||'')
+    +'<div class="ap-fg"><label>Pills</label><div class="ap-pills" id="pg-pills"></div></div>'
+    +mkTgl('pg-vis',p.visible!==false,'Visible')
+    +'</div>',
+    function(){
+      p.num=GV('pg-n');p.title=GV('pg-t');p.eyebrow=GV('pg-e');p.desc=GV('pg-d');
+      p.pills=getpills('pg-pills');p.visible=isTgl('pg-vis');
+      dbSave('programs',ps);toast('Saved');closeDrawer();goto('programs');
+    });
+  setTimeout(function(){drawPills(p.pills||[],'pg-pills');},60);
+}
+function prgToggle(id){
+  var ps=dbProgs(),p=ps.find(function(x){return x.id===id;});
+  if(p){p.visible=p.visible===false;dbSave('programs',ps);
+    toast((p.visible?'Visible':'Hidden')+': '+p.title);goto('programs');}
+}
+/* BLOG */
+function aForm(a){
+  var cats=['technique','gear','fitness','mindset','community','events','coaching'];
+  return '<div class="ap-fg-grid">'
+    +fi('Title *','af-t',a?a.title:'','Article title')
+    +'<div class="ap-f2">'+fs('Category','af-c',cats,a?a.cat:'technique')+fi('Read time (min)','af-m',a?String(a.min||5):'5','5','number')+'</div>'
+    +ft('Teaser','af-te',a?a.teaser||'':'')
+    +ft('Body','af-b',a?a.body||'':'')
+    +fph('Header Image','af-prev',a?a.headerImg:null)
+    +'<div class="ap-f2">'+mkTgl('af-vis',!a||a.visible!==false,'Published')+mkTgl('af-feat',a&&a.featured===true,'Featured')+'</div>'
+    +'</div>';
+}
+function aAdd(){
+  openDrawer('Add Article',aForm(null),function(){
+    var t=GV('af-t');if(!t){toast('Title required',true);return;}
+    var arts=dbLoad('blog');
+    arts.unshift({id:'b'+Date.now(),cat:GV('af-c'),title:t,teaser:GV('af-te'),
+      body:GV('af-b'),min:parseInt(GV('af-m'))||5,
+      headerImg:_photo||null,featured:isTgl('af-feat'),visible:isTgl('af-vis')});
+    dbSave('blog',arts);toast('Article added');closeDrawer();goto('blog');updateCounts();
+  });
+}
+function aEdit(id){
+  var arts=dbLoad('blog'),a=arts.find(function(x){return x.id===id;});if(!a)return;
+  openDrawer('Edit: '+a.title.slice(0,35),aForm(a),function(){
+    var t=GV('af-t');if(!t){toast('Title required',true);return;}
+    a.cat=GV('af-c');a.title=t;a.teaser=GV('af-te');a.body=GV('af-b');
+    a.min=parseInt(GV('af-m'))||5;a.featured=isTgl('af-feat');a.visible=isTgl('af-vis');
+    if(_photo)a.headerImg=_photo;
+    dbSave('blog',arts);toast('Saved');closeDrawer();goto('blog');
+  });
+}
+function aFeat(id){
+  var arts=dbLoad('blog'),a=arts.find(function(x){return x.id===id;});
+  if(a){a.featured=!a.featured;dbSave('blog',arts);toast((a.featured?'Featured':'Unfeatured'));goto('blog');}
+}
+function aToggle(id){
+  var arts=dbLoad('blog'),a=arts.find(function(x){return x.id===id;});
+  if(a){a.visible=a.visible===false;dbSave('blog',arts);
+    toast((a.visible?'Published':'Hidden'));goto('blog');updateCounts();}
+}
+function aDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('blog',dbLoad('blog').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('blog');updateCounts();
+}
+/* CLUBS */
+function cForm(c){
+  return '<div class="ap-fg-grid">'
+    +fi('Name *','cf-n',c?c.name:'','Club name')
+    +'<div class="ap-f2">'+fi('Abbreviation','cf-a',c?c.abbr||'CLB':'CLB','CLB')+fi('Courts','cf-co',c?c.courts||'':'','6 Courts')+'</div>'
+    +fi('Address','cf-addr',c?c.addr||'':'','Street, City, State')
+    +fi('Phone','cf-p',c?c.phone||'':'','Optional')
+    +ft('Description','cf-d',c?c.desc||'':'')
+    +mkTgl('cf-vis',!c||c.visible!==false,'Visible')
+    +'</div>';
+}
+function cAdd(){
+  openDrawer('Add Club',cForm(null),function(){
+    var n=GV('cf-n');if(!n){toast('Name required',true);return;}
+    var cls=dbLoad('clubs');
+    cls.push({id:'cl_'+Date.now(),name:n,abbr:GV('cf-a')||'CLB',
+      addr:GV('cf-addr'),phone:GV('cf-p'),courts:GV('cf-co'),
+      desc:GV('cf-d'),visible:isTgl('cf-vis')});
+    dbSave('clubs',cls);toast('Club added');closeDrawer();goto('clubs');updateCounts();
+  });
+}
+function cEdit(id){
+  var cls=dbLoad('clubs'),c=cls.find(function(x){return x.id===id;});if(!c)return;
+  openDrawer('Edit: '+c.name,cForm(c),function(){
+    var n=GV('cf-n');if(!n){toast('Name required',true);return;}
+    c.name=n;c.abbr=GV('cf-a');c.addr=GV('cf-addr');c.phone=GV('cf-p');
+    c.courts=GV('cf-co');c.desc=GV('cf-d');c.visible=isTgl('cf-vis');
+    dbSave('clubs',cls);toast('Saved');closeDrawer();goto('clubs');
+  });
+}
+function cToggle(id){
+  var cls=dbLoad('clubs'),c=cls.find(function(x){return x.id===id;});
+  if(c){c.visible=c.visible===false;dbSave('clubs',cls);
+    toast((c.visible?'Visible':'Hidden')+': '+c.name);goto('clubs');updateCounts();}
+}
+function cDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('clubs',dbLoad('clubs').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('clubs');updateCounts();
+}
+/* SPONSORS */
+function spForm(s){
+  var tiers=['Equipment Sponsor','Event Sponsor','Tournament Sponsor','Programme Sponsor','General Sponsor'];
+  return '<div class="ap-fg-grid">'
+    +fi('Name *','sf-n',s?s.name:'','Organisation name')
+    +'<div class="ap-f2">'+fs('Tier','sf-t',tiers,s?s.tier:'General Sponsor')+fi('Website','sf-w',s?s.url||'':'','https://')+'</div>'
+    +fph('Logo','sf-prev',s?s.logo:null)
+    +'<div class="ap-f2">'+mkTgl('sf-vis',!s||s.visible!==false,'Visible')+mkTgl('sf-rib',!s||s.showRibbon!==false,'Footer ribbon')+'</div>'
+    +'</div>';
+}
+function spAdd(){
+  openDrawer('Add Sponsor',spForm(null),function(){
+    var n=GV('sf-n');if(!n){toast('Name required',true);return;}
+    var sps=dbLoad('sponsors');
+    sps.push({id:'sp_'+Date.now(),name:n,tier:GV('sf-t'),url:GV('sf-w'),
+      logo:_photo||null,visible:isTgl('sf-vis'),showRibbon:isTgl('sf-rib')});
+    dbSave('sponsors',sps);toast('Sponsor added');closeDrawer();goto('sponsors');updateCounts();
+  });
+}
+function spEdit(id){
+  var sps=dbLoad('sponsors'),s=sps.find(function(x){return x.id===id;});if(!s)return;
+  openDrawer('Edit: '+s.name,spForm(s),function(){
+    var n=GV('sf-n');if(!n){toast('Name required',true);return;}
+    s.name=n;s.tier=GV('sf-t');s.url=GV('sf-w');
+    s.visible=isTgl('sf-vis');s.showRibbon=isTgl('sf-rib');
+    if(_photo)s.logo=_photo;
+    dbSave('sponsors',sps);toast('Saved');closeDrawer();goto('sponsors');
+  });
+}
+function spToggle(id){
+  var sps=dbLoad('sponsors'),s=sps.find(function(x){return x.id===id;});
+  if(s){s.visible=s.visible===false;dbSave('sponsors',sps);
+    toast((s.visible?'Visible':'Hidden')+': '+s.name);goto('sponsors');}
+}
+function spDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('sponsors',dbLoad('sponsors').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('sponsors');updateCounts();
+}
+/* VIDEOS */
+function vForm(v){
+  var cats=['Training','Development','Coaching','Matches','Mentorship','Community','Events'];
+  return '<div class="ap-fg-grid">'
+    +fi('YouTube ID *','vf-id',v?v.ytid:'','e.g. 7gtkwDIxO6A')
+    +fi('Title *','vf-t',v?v.title:'','Video title')
+    +ft('Description','vf-d',v?v.desc||'':'')
+    +'<div class="ap-f2">'+fs('Category','vf-c',cats,v?v.cat:'Training')+fi('Credits','vf-cr',v?v.credits||'':'','Channel name')+'</div>'
+    +mkTgl('vf-vis',!v||v.visible!==false,'Visible')
+    +'</div>';
+}
+function vAdd(){
+  openDrawer('Add Video',vForm(null),function(){
+    var id=GV('vf-id'),t=GV('vf-t');if(!id||!t){toast('ID and title required',true);return;}
+    var vids=dbLoad('videos');
+    vids.push({id:'v_'+Date.now(),ytid:id,title:t,desc:GV('vf-d'),
+      cat:GV('vf-c'),credits:GV('vf-cr'),visible:isTgl('vf-vis')});
+    dbSave('videos',vids);toast('Video added');closeDrawer();goto('videos');updateCounts();
+  });
+}
+function vEdit(id){
+  var vids=dbLoad('videos'),v=vids.find(function(x){return x.id===id;});if(!v)return;
+  openDrawer('Edit: '+v.title.slice(0,30),vForm(v),function(){
+    var ytid=GV('vf-id'),t=GV('vf-t');if(!ytid||!t){toast('ID and title required',true);return;}
+    v.ytid=ytid;v.title=t;v.desc=GV('vf-d');v.cat=GV('vf-c');v.credits=GV('vf-cr');v.visible=isTgl('vf-vis');
+    dbSave('videos',vids);toast('Saved');closeDrawer();goto('videos');
+  });
+}
+function vToggle(id){
+  var vids=dbLoad('videos'),v=vids.find(function(x){return x.id===id;});
+  if(v){v.visible=v.visible===false;dbSave('videos',vids);
+    toast((v.visible?'Visible':'Hidden')+': '+v.title);goto('videos');updateCounts();}
+}
+function vDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('videos',dbLoad('videos').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('videos');updateCounts();
+}
+/* GALLERY */
+function gAdd(){
+  openDrawer('Upload Photo',
+    '<div class="ap-fg-grid">'
+    +'<div class="ap-f2">'+fi('Title','gf-t','','Photo title')+fs('Category','gf-c',['Sessions','Youth','Mentorship','Community','Events','Coaches'],'Sessions')+'</div>'
+    +fi('Caption','gf-cap','','Short description')
+    +fph('Photo *','gf-prev',null)+'</div>',
+    function(){
+      if(!_photo){toast('Select a photo first',true);return;}
+      var gal=dbLoad('gallery');
+      gal.push({id:'ph'+Date.now(),title:GV('gf-t')||'Session Photo',
+        cat:GV('gf-c'),caption:GV('gf-cap'),src:_photo,visible:true});
+      dbSave('gallery',gal);toast('Photo uploaded');closeDrawer();goto('gallery');updateCounts();
+    });
+}
+function gToggle(id){
+  var gal=dbLoad('gallery'),p=gal.find(function(x){return x.id===id;});
+  if(p){p.visible=p.visible===false;dbSave('gallery',gal);
+    toast((p.visible?'Visible':'Hidden'));goto('gallery');updateCounts();}
+}
+function gEdit(id){
+  var gal=dbLoad('gallery'),p=gal.find(function(x){return x.id===id;});if(!p)return;
+  var cats=['Sessions','Youth','Mentorship','Community','Events','Coaches'];
+  var html='<div class="ap-fg-grid">'
+    +fi('Title','ged-t',p.title,'Photo title')
+    +fs('Category','ged-c',cats,p.cat)
+    +fi('Caption','ged-cap',p.caption||'','Short description')
+    +fph('Replace Photo (optional)','ged-prev',p.src||null)
+    +mkTgl('ged-vis',p.visible!==false,'Visible on website')
+    +'</div>';
+  openDrawer('Edit: '+p.title,html,function(){
+    p.title=GV('ged-t')||p.title;
+    p.cat=GV('ged-c');
+    p.caption=GV('ged-cap');
+    p.visible=isTgl('ged-vis');
+    if(_photo)p.src=_photo;
+    dbSave('gallery',gal);toast('Saved');closeDrawer();goto('gallery');
+  });
+}
+
+function gDel(id){
+  if(!confirm('Delete?'))return;
+  dbSave('gallery',dbLoad('gallery').filter(function(x){return x.id!==id;}));
+  toast('Deleted');goto('gallery');updateCounts();
+}
+/* EMAIL */
+function saveEr(fid){
+  var el=G('er-'+fid);if(!el)return;
+  ManifestCMS.settings.setEmailRoute(fid, el.value.trim()||DEF);
+  el.style.borderColor='var(--lime)';
+  setTimeout(function(){el.style.borderColor='';},2000);
+  toast('Saved');
+}
+
+/* ── ONE delegated click handler — all actions go here ──── */
+document.addEventListener('click',function(e){
+  /* toggles */
+  var tgl=e.target.closest('[data-tgl]');
+  if(tgl){var tr=tgl.querySelector('.ap-tgl-t');if(tr)tr.classList.toggle('on');return;}
+  /* actions */
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,id=b.dataset.id,pg=b.dataset.pg,sec=b.dataset.sec,fid=b.dataset.fid,v=b.dataset.v;
+  switch(a){
+    case 'go':       goto(pg);break;
+    case 'pa':       pAdd(sec);break;
+    case 'pe':       pEdit(id);break;
+    case 'pt':       pToggle(id);break;
+    case 'pd':       pDel(id);break;
+    case 'eadd':     eAdd();break;
+    case 'ee':       eEdit(id);break;
+    case 'et':       eToggle(id);break;
+    case 'ed':       eDel(id);break;
+    case 'prge':     prgEdit(id);break;
+    case 'prgt':     prgToggle(id);break;
+    case 'prgsreset':if(confirm('Reset programmes to defaults?')){localStorage.removeItem(K.programs);toast('Reset');goto('programs');}break;
+    case 'aadd':     aAdd();break;
+    case 'ae':       aEdit(id);break;
+    case 'af':       aFeat(id);break;
+    case 'at':       aToggle(id);break;
+    case 'ad':       aDel(id);break;
+    case 'bc':       _bFilter=v;goto('blog');break;
+    case 'cadd':     cAdd();break;
+    case 'ce':       cEdit(id);break;
+    case 'ct':       cToggle(id);break;
+    case 'cd':       cDel(id);break;
+    case 'spadd':    spAdd();break;
+    case 'spe':      spEdit(id);break;
+    case 'spt':      spToggle(id);break;
+    case 'spd':      spDel(id);break;
+    case 'vadd':     vAdd();break;
+    case 've':       vEdit(id);break;
+    case 'vt':       vToggle(id);break;
+    case 'vd':       vDel(id);break;
+    case 'gadd':     gAdd();break;
+    case 'ge':       gEdit(id);break;
+    case 'gt':       gToggle(id);break;
+    case 'gd':       gDel(id);break;
+    case 'ersave':   saveEr(fid);break;
+    case 'resetall': if(confirm('Reset ALL content to defaults? Cannot be undone.')){
+                       ManifestCMS.resetAll();
+                       toast('All content reset');goto('overview');updateCounts();}break;
+  }
+});
+
+/* ── Sidebar, drawer, auth wiring ────────────────── */
+document.querySelectorAll('.ap-nb[data-pg]').forEach(function(b){
+  b.addEventListener('click',function(){goto(b.dataset.pg);});
+});
+G('ap-burger').addEventListener('click',function(){G('ap-sb').classList.toggle('open');});
+G('ap-dr-close').addEventListener('click',closeDrawer);
+G('ap-dr-cancel').addEventListener('click',closeDrawer);
+G('ap-dr-bg').addEventListener('click',closeDrawer);
+G('ap-dr-save').addEventListener('click',function(){if(_saveFn)_saveFn();});
+/* delegated file input handler — reads data-prev from parent .ap-fph */
+G('ap-dr-body').addEventListener('change',function(e){
+  if(!e.target.classList.contains('ap-file-inp'))return;
+  var file=e.target.files[0];if(!file)return;
+  if(file.size>8*1024*1024){toast('Max 8MB',true);return;}
+  var prevId=e.target.closest('[data-prev]').dataset.prev;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    _photo=ev.target.result;
+    var el=G(prevId);
+    if(el){el.style.backgroundImage='url("'+ev.target.result+'")';el.innerHTML='';}
+  };
+  reader.readAsDataURL(file);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+G('ap-login-btn').addEventListener('click',doLogin);
+G('ap-pw').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+G('ap-logout-btn').addEventListener('click',doLogout);
+G('ap-eye').addEventListener('click',function(){
+  var i=G('ap-pw');i.type=i.type==='password'?'text':'password';
+});
+
+/* ── Init ────────────────────────────────────────── */
+function initCMS(){updateCounts();goto('overview');}
+if(sessionStorage.getItem('ap_auth')==='1'){
+  G('ap-login').style.display='none';
+  G('ap-app').style.display='flex';
+  initCMS();
+}
+
+</script>
+</body>
+</html>

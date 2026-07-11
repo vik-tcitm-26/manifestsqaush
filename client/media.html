@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Manifest Squash — Building Access. Creating Opportunity. Transforming Lives Through Squash."/><title>Gallery & Media — Manifest Squash</title><link rel="stylesheet" href="style.css"/>
+
+<style>
+.vid-page-btn{padding:9px 20px;background:var(--over);border:1px solid var(--rule2);border-radius:8px;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:var(--light);cursor:pointer;transition:all .2s}
+.vid-page-btn:hover{border-color:var(--lime);color:var(--lime)}
+
+/* Gallery pagination */
+.gal-pg-btn{padding:9px 22px;background:var(--over);border:1.5px solid var(--rule2);
+  border-radius:8px;font-family:Syne,sans-serif;font-size:12.5px;font-weight:700;
+  color:var(--light);cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.gal-pg-btn:hover:not([disabled]){border-color:var(--lime);color:var(--lime);background:rgba(200,241,53,.06)}
+.gal-pg-btn[disabled]{opacity:.35;cursor:default}
+</style>
+<script src="cms-service.js"></script>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-wm">
+      <img src="/assets//images/logo.png" alt="Manifest Squash Logo">
+    </div>
+  </a>
+  <div class="nav-links"><a href="index.html" class="">Home</a><a href="about.html" class="">Our Story</a><a href="network.html" class="">Our Network</a><a href="programs.html" class="">Programs</a><a href="events.html" class="">Events</a><a href="media.html" class="active">Gallery</a><a href="blog.html" class="">Blog</a><a href="join.html" class="">Get Involved</a></div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="join.html" class="nav-cta">Get Involved</a>
+    <button class="burger" id="burger-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob" id="mob-menu"><a href="index.html" onclick="closeMob()">Home</a><a href="about.html" onclick="closeMob()">Our Story</a><a href="network.html" onclick="closeMob()">Our Network</a><a href="programs.html" onclick="closeMob()">Programs</a><a href="events.html" onclick="closeMob()">Events</a><a href="media.html" onclick="closeMob()">Gallery</a><a href="blog.html" onclick="closeMob()">Blog</a><a href="join.html" onclick="closeMob()">Get Involved</a><a href="join.html" class="nav-cta" style="margin-top:1rem;display:block;text-align:center">Get Involved</a></div>
+
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow w reveal">Gallery &amp; Media</div>
+    <h1 class="reveal d1">SQUASH CULTURE,<br>COACHING &amp;<br><em>COMMUNITY.</em></h1>
+    <p class="page-hero-sub reveal d2">Player journeys, coaching sessions, training footage, mentorship moments, community events, and match highlights. A living record of what this initiative is building.</p>
+  </div>
+</div>
+
+<!-- ═══ VIDEOS ══════════════════════════════════════════════ -->
+<section class="section s-deep" id="videos" style="padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem">
+      <div>
+        <div class="eyebrow reveal">Videos</div>
+        <h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3.5rem)">TRAINING, COACHING<br>&amp; <em>PLAYER JOURNEYS.</em></h2>
+        <p class="reveal d2" style="max-width:560px;margin-top:.75rem;font-size:14px;color:var(--mid)">Click any video to play. If inline playback is unavailable, watch directly on YouTube using the link below each card.</p>
+      </div>
+      <div class="vid-tabs reveal">
+        <button class="vid-tab active" data-cat="all" onclick="renderMedia('all')">All</button>
+        <button class="vid-tab" data-cat="Training" onclick="renderMedia('Training')">Training</button>
+        <button class="vid-tab" data-cat="Coaching" onclick="renderMedia('Coaching')">Coaching</button>
+        <button class="vid-tab" data-cat="Matches" onclick="renderMedia('Matches')">Matches</button>
+        <button class="vid-tab" data-cat="Mentorship" onclick="renderMedia('Mentorship')">Mentorship</button>
+        <button class="vid-tab" data-cat="Community" onclick="renderMedia('Community')">Community</button>
+        <button class="vid-tab" data-cat="Events" onclick="renderMedia('Events')">Events</button>
+      </div>
+    </div>
+    <div class="vid-grid" id="vid-grid"></div>
+    <div id="vid-pagination"></div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═════════════════════════════════════════════ -->
+<section class="section s-dark" id="gallery" style="padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem">
+      <div>
+        <div class="eyebrow reveal">Photo Gallery</div>
+        <h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3.5rem)">SESSIONS,<br>MENTORSHIP &amp;<br><em>IMPACT.</em></h2>
+      </div>
+      <div class="reveal d2" style="text-align:right">
+        <a href="mailto:contact@manifestsquash.org" class="btn btn-ghost btn-sm">Send Photos &rarr;</a>
+      </div>
+    </div>
+    <div class="gallery-grid" id="photo-grid"></div>
+    <div id="gallery-pagination" style="display:flex;justify-content:center;gap:1rem;margin-top:2rem;align-items:center"></div>
+  </div>
+</section>
+
+<!-- ═══ MEDIA CTA ════════════════════════════════════════════ -->
+<section class="section s-mid" style="padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)">
+  <div class="wrap tc">
+    <div class="eyebrow reveal" style="justify-content:center">Be Part of the Story</div>
+    <h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1rem">EVERY SESSION<br><em>TELLS A STORY.</em></h2>
+    <p class="reveal d2" style="max-width:480px;margin:0 auto 2rem;font-size:15px">Behind every ghosting drill is a young person discovering discipline. Behind every mentorship session is a coach choosing to give back.</p>
+    <div class="reveal d3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="join.html" class="btn btn-lime">Get Involved</a>
+      <a href="about.html" class="btn btn-ghost">Our Mission</a>
+    </div>
+  </div>
+</section>
+
+<div id="sponsor-ribbon"><div class="wrap"><div class="sp-ribbon-inner">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+    <span class="sp-ribbon-lbl">Sponsors</span>
+    <div id="sponsor-logos"><span style="font-size:13px;color:var(--muted);font-style:italic">Sponsor slots available &mdash; <a href="join.html#sponsorship" style="color:var(--lime)">Become a Sponsor</a></span></div>
+  </div>
+  <a href="join.html#sponsorship" class="sp-ribbon-cta">Become a Sponsor &rarr;</a>
+</div></div></div>
+<footer><div class="wrap">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="ft-logo">
+        <img src="assets/images/logo.png" alt="Manifest Squash Logo" style="height:100px">
+      </div>
+      <p>Building Access. Creating Opportunity. Transforming Lives Through Squash.</p>
+      <p class="ft-legal">Manifest Squash is a community initiative focused on underserved youth. Not a registered funding organisation. All participation is voluntary and non-binding.</p>
+    </div>
+    <div><div class="fc-head">Initiative</div><div class="fc-links"><a href="about.html">Our Story</a><a href="about.html#mission">Mission</a><a href="about.html#values">Values</a><a href="about.html#why">Why Squash</a></div></div>
+    <div><div class="fc-head">Community</div><div class="fc-links"><a href="network.html">Coaches</a><a href="network.html#volunteers">Volunteers</a><a href="network.html#clubs">Partner Clubs</a><a href="network.html#sponsors">Sponsors</a></div></div>
+    <div><div class="fc-head">Programs</div><div class="fc-links"><a href="programs.html">All Programs</a><a href="events.html">Events</a><a href="media.html">Gallery</a><a href="blog.html">Blog</a></div></div>
+    <div><div class="fc-head">Connect</div><div class="fc-links"><a href="join.html">Get Involved</a><a href="join.html#sponsorship">Become a Sponsor</a><a href="admin-panel.html">Admin Panel</a><a href="mailto:contact@manifestsquash.org">contact@manifestsquash.org</a></div></div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">&copy; 2026 Manifest Squash Initiative. All rights reserved.</span>
+    <span class="ft-badge">BUILDING ACCESS. CREATING OPPORTUNITY.</span>
+  </div>
+</div></footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',scrollY>60);});
+function closeMob(){document.getElementById('mob-menu').classList.remove('open');}
+document.getElementById('burger-btn').addEventListener('click',function(){document.getElementById('mob-menu').classList.toggle('open');});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+var _ro=new IntersectionObserver(function(entries){entries.forEach(function(n){if(n.isIntersecting)n.target.classList.add('visible');});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){_ro.observe(el);});
+function switchTab(g,p,id){document.querySelectorAll('.'+g).forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.'+p).forEach(function(x){x.classList.remove('active');});event.currentTarget.classList.add('active');document.getElementById(id).classList.add('active');}
+function handleForm(e,sid,fid){
+  e.preventDefault();
+  var dest=localStorage.getItem('fml_'+fid)||'contact@manifestsquash.org';
+  var fd=new FormData(e.target),body='Form: '+fid+'\n\n';
+  fd.forEach(function(v,k){if(typeof v==='string')body+=k+': '+v+'\n';});
+  window.location.href='mailto:'+dest+'?subject=Manifest+Squash+—+'+encodeURIComponent(fid.replace(/-/g,' '))+'&body='+encodeURIComponent(body);
+  setTimeout(function(){e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(function(el){el.disabled=true;});var s=document.getElementById(sid);if(s)s.style.display='block';},400);
+}
+function saveEmail(fid){var v=document.getElementById('em_'+fid).value.trim();if(v){localStorage.setItem('fml_'+fid,v);var b=document.getElementById('em_save_'+fid);if(b){b.textContent='Saved ✓';setTimeout(function(){b.textContent='Save';},2000);}}}
+window.addEventListener('load',function(){
+  ['player','coach','club','volunteer','equipment','general','sponsor'].forEach(function(id){var saved=localStorage.getItem('fml_'+id);var el=document.getElementById('em_'+id);if(el&&saved)el.value=saved;});
+  try{
+    var sp=ManifestCMS.sponsors.getAll();
+    var vis=sp.filter(function(s){return s.visible!==false&&s.showRibbon!==false;});
+    var el=document.getElementById('sponsor-logos');
+    if(el&&vis.length){el.innerHTML=vis.map(function(s){return s.logo?'<img src="'+s.logo+'" alt="'+s.name+'" title="'+s.name+'" style="height:24px;object-fit:contain;opacity:.6;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6"/>':'<span style="font-size:13px;font-weight:600;color:var(--mid);font-family:Syne,sans-serif">'+s.name+'</span>';}).join('');}
+  }catch(e){}
+});
+function openModal(html){document.getElementById('modal-body').innerHTML=html;document.getElementById('modal-ov').classList.add('open');}
+function closeModal(){document.getElementById('modal-ov').classList.remove('open');}
+document.getElementById('modal-ov').addEventListener('click',function(e){if(e.target===document.getElementById('modal-ov'))closeModal();});
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function reReveal(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){_ro.observe(el);});}
+</script>
+<script>let VIDEOS=[{"id":"v1","ytid":"7gtkwDIxO6A","title":"10 Points Ghosting Drill","desc":"A full 10-point ghosting sequence for court coverage and movement conditioning. Used in every Manifest Squash training session.","cat":"Training","credits":"Manifest Squash / SquashGhostingX","visible":true},{"id":"v2","ytid":"U52zeGOXJvw","title":"6 Points Ghosting Drill","desc":"A focused 6-point ghosting drill to build T-position efficiency and recovery. Ideal for players at every level building court awareness.","cat":"Training","credits":"Manifest Squash / SquashGhostingX","visible":true},{"id":"v3","ytid":"WXNJNci6hfo","title":"10 Points Ghosting \u2014 Advanced","desc":"Advanced variation of the 10-point sequence. Alternate angles and footwork patterns for court coverage under match conditions.","cat":"Development","credits":"Manifest Squash / SquashGhostingX","visible":true},{"id":"v4","ytid":"j5CypiAZpoc","title":"6 Points Ghosting \u2014 Match Focus","desc":"Match-focused variation of the 6-point drill. Sharper turns and recovery timing that builds the precise movement used in competitive play.","cat":"Development","credits":"Manifest Squash / SquashGhostingX","visible":true}]
+// CMS localStorage override — reads admin panel changes
+let GALLERY=[{"id":"ph1","title":"Youth Session at Partner Club","caption":"Community coaching session","cat":"Sessions","src":null,"visible":true},{"id":"ph2","title":"Young Players in Action","caption":"First-time players discovering squash","cat":"Youth","src":null,"visible":true},{"id":"ph3","title":"Coach & Mentor Meeting","caption":"One-on-one mentorship in progress","cat":"Mentorship","src":null,"visible":true},{"id":"ph4","title":"Equipment Distribution","caption":"Providing free gear to every participant","cat":"Community","src":null,"visible":true},{"id":"ph5","title":"Group Training Session","caption":"Pop-up camp participants training","cat":"Sessions","src":null,"visible":true},{"id":"ph6","title":"Community Squash Day","caption":"Quarterly community gathering","cat":"Events","src":null,"visible":true},{"id":"ph7","title":"One-on-One Coaching","caption":"Personalised coaching in action","cat":"Coaches","src":null,"visible":true},{"id":"ph8","title":"Tournament Preparation","caption":"Players getting ready to compete","cat":"Youth","src":null,"visible":true}]
+
+var _mediaFilter = 'all';
+
+function renderMedia(filter) {
+  _mediaFilter = filter || 'all';
+  window._mediaPage = 1; // reset to page 1 on category change
+  document.querySelectorAll('.vid-tab').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.cat === _mediaFilter);
+  });
+  renderVideos();
+}
+
+function renderVideos() {
+  var el = document.getElementById('vid-grid');
+  if (!el) return;
+
+  var vis = VIDEOS.filter(function(v) { return v.visible !== false; });
+
+  // Filter by category
+  var filtered;
+  if (_mediaFilter === 'all') {
+    filtered = vis;
+  } else {
+    filtered = vis.filter(function(v) { return v.cat === _mediaFilter; });
+    // If category has no videos, fall back to all
+    if (!filtered.length) filtered = vis;
+  }
+
+  // Pagination
+  var pageSize = 4;
+  var totalPages = Math.ceil(filtered.length / pageSize);
+  if (!window._mediaPage || window._mediaPage < 1) window._mediaPage = 1;
+  if (window._mediaPage > totalPages) window._mediaPage = totalPages || 1;
+
+  var startIdx = (window._mediaPage - 1) * pageSize;
+  var pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+  el.innerHTML = pageItems.map(function(v, i) {
+    var thumbHQ  = 'https://img.youtube.com/vi/' + v.ytid + '/hqdefault.jpg';
+    var watchUrl = 'https://www.youtube.com/watch?v=' + v.ytid;
+    return '<div class="vid-card reveal d' + ((i % 2) + 1) + '">'
+      + '<div class="vid-tag">' + v.cat + '</div>'
+      + '<div class="vid-ctp" id="ctp-' + v.id + '" data-ytid="' + v.ytid + '" data-watch="' + watchUrl + '" onclick="playVideo(this)">'
+      +   '<div class="vid-ctp-thumb" style="position:relative;padding-bottom:56.25%;overflow:hidden;background:var(--void)">'
+      +     '<img src="' + thumbHQ + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s" loading="lazy" alt="' + v.title + '"/>'
+      +     '<div class="vid-ctp-overlay">'
+      +       '<div class="vid-play-btn">&#9654;</div>'
+      +       '<div class="vid-ctp-label">Click to Play</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="vid-cap">'
+      +   '<div class="vid-title">' + v.title + '</div>'
+      +   '<div class="vid-desc">' + v.desc + '</div>'
+      +   (v.credits ? '<div class="vid-credits">Credit: ' + v.credits + '</div>' : '')
+      +   '<a href="' + watchUrl + '" target="_blank" rel="noopener" class="vid-watch-link">Watch on YouTube &#8599;</a>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  // Render pagination controls
+  var pagEl = document.getElementById('vid-pagination');
+  if (pagEl) {
+    if (totalPages > 1) {
+      var prev = window._mediaPage > 1 ? '<button class="vid-page-btn" onclick="changePage(-1)">&larr; Previous</button>' : '';
+      var next = window._mediaPage < totalPages ? '<button class="vid-page-btn" onclick="changePage(1)">Next &rarr;</button>' : '';
+      var info = '<span style="font-size:13px;color:var(--muted);font-family:Syne,sans-serif">Page ' + window._mediaPage + ' of ' + totalPages + '</span>';
+      pagEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem">' + prev + info + next + '</div>';
+      pagEl.style.display = 'block';
+    } else {
+      pagEl.innerHTML = '';
+      pagEl.style.display = 'none';
+    }
+  }
+
+  reReveal();
+}
+
+function changePage(dir) {
+  if (!window._mediaPage) window._mediaPage = 1;
+  window._mediaPage += dir;
+  renderVideos();
+  var el = document.getElementById('vid-grid');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
+function playVideo(el) {
+  var ytid = el.getAttribute('data-ytid');
+  var watchUrl = el.getAttribute('data-watch');
+  var container = el.querySelector('.vid-ctp-thumb');
+  if (!container) return;
+
+  // Build iframe with maximum permission attributes
+  var iframe = document.createElement('iframe');
+  iframe.setAttribute('allowfullscreen','');
+  iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  iframe.setAttribute('title','Squash training video');
+  iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block';
+  iframe.src = 'https://www.youtube.com/embed/' + ytid
+    + '?rel=0&modestbranding=1&playsinline=1&autoplay=1'
+    + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin || 'https://manifestsquash.org');
+
+  // Listen for YouTube API error messages (Error 150/101/153 = embed disabled)
+  var msgHandler = function(e) {
+    try {
+      var d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      if (d && d.event === 'onError' && (d.info === 150 || d.info === 101 || d.info === 153 || d.info === 2)) {
+        showWatchLink(container, watchUrl);
+        window.removeEventListener('message', msgHandler);
+      }
+    } catch(x) {}
+  };
+  window.addEventListener('message', msgHandler);
+
+  container.innerHTML = '';
+  container.style.position = 'relative';
+  container.style.paddingBottom = '56.25%';
+  container.appendChild(iframe);
+
+  el.onclick = null;
+  el.style.cursor = 'default';
+}
+
+function showWatchLink(container, watchUrl) {
+  container.innerHTML = '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--void);gap:1rem;padding:1.5rem;text-align:center">'
+    + '<div style="font-size:2.5rem;opacity:.3">&#127910;</div>'
+    + '<div style="font-family:Syne,sans-serif;font-size:.9rem;font-weight:700;color:var(--light);line-height:1.5;max-width:200px">Available on YouTube</div>'
+    + '<a href="' + watchUrl + '" target="_blank" rel="noopener" style="font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:var(--lime);background:rgba(200,241,53,.1);border:1px solid rgba(200,241,53,.25);padding:10px 24px;border-radius:8px;text-decoration:none">Watch on YouTube &#8599;</a>'
+    + '</div>';
+}
+
+var _galPage = 0;
+var _galPageSize = 6;
+
+function renderGallery(page) {
+  var el = document.getElementById('photo-grid');
+  if (!el) return;
+  if (page !== undefined) _galPage = page;
+
+  // Load admin-uploaded photos merged with defaults
+  var adminPhotos = ManifestCMS.gallery.getAll();
+  // Admin-uploaded photos first, then default placeholders
+  var adminOnly = adminPhotos.filter(function(p) {
+    return !GALLERY.find(function(g) { return g.id === p.id; });
+  });
+  var allPhotos = adminOnly.concat(GALLERY);
+  var vis = allPhotos.filter(function(p) { return p.visible !== false; });
+
+  var totalPages = Math.ceil(vis.length / _galPageSize);
+  if (_galPage >= totalPages) _galPage = Math.max(0, totalPages - 1);
+  var start = _galPage * _galPageSize;
+  var pageItems = vis.slice(start, start + _galPageSize);
+
+  el.innerHTML = pageItems.map(function(p, i) {
+    var imgContent = p.src
+      ? '<img src="' + p.src + '" alt="' + (p.title||'') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>'
+      : '<div class="ph-icon">\uD83D\uDCF7</div><div class="ph-txt">Coming Soon</div>';
+    return '<div class="gallery-card reveal d' + ((i % 3) + 1) + '">'
+      + '<div class="gallery-img" style="position:relative">' + imgContent + '</div>'
+      + '<div class="gallery-cap">'
+      + '<div class="gallery-title">' + (p.title||'') + '</div>'
+      + '<div class="gallery-sub">' + (p.caption||'') + (p.cat ? ' &bull; ' + p.cat : '') + '</div>'
+      + '</div></div>';
+  }).join('');
+
+  // Pagination controls
+  var pgEl = document.getElementById('gallery-pagination');
+  if (pgEl) {
+    if (totalPages <= 1) {
+      pgEl.style.display = 'none';
+    } else {
+      pgEl.style.display = 'flex';
+      pgEl.innerHTML = '<button class="gal-pg-btn" onclick="renderGallery(' + Math.max(0,_galPage-1) + ')" '
+        + (_galPage===0?'disabled style="opacity:.4"':'') + '>&larr; Previous</button>'
+        + '<span style="font-size:13px;color:var(--muted);align-self:center">' + (_galPage+1) + ' / ' + totalPages + '</span>'
+        + '<button class="gal-pg-btn" onclick="renderGallery(' + Math.min(totalPages-1,_galPage+1) + ')" '
+        + (_galPage>=totalPages-1?'disabled style="opacity:.4"':'') + '>Next &rarr;</button>';
+    }
+  }
+
+  reReveal();
+}
+
+renderMedia('all');
+renderGallery();
+</script>
+
+
+
+<script>
+/* ManifestCMS Service Override */
+(function() {
+  try {
+    var vids = ManifestCMS.videos.getAll();
+    if (vids && vids.length) {
+      VIDEOS = vids;
+      if (typeof renderVideos === 'function') renderVideos();
+    }
+    if (typeof renderGallery === 'function') renderGallery(0);
+  } catch(e) { console.error('[CMS]', e); }
+})();
+</script>
+
+</body>
+</html>

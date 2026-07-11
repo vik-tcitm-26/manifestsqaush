@@ -1,0 +1,5 @@
+# Ignore server dependencies
+server/node_modules/
+
+# Ignore server environment variables
+server/.env

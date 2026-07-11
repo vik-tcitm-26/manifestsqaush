@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Reset Admin — Manifest Squash</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#080B12;color:#B0BCCC;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.box{background:#121828;border:1px solid #2E3A52;border-radius:16px;padding:2.5rem;max-width:420px;width:100%;text-align:center}
+h1{font-family:Georgia,serif;font-size:1.4rem;color:#EEF2F8;margin-bottom:.5rem}
+p{font-size:13px;color:#5A6680;margin-bottom:1.75rem;line-height:1.7}
+.status{padding:1rem;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:1rem;display:none}
+.status.ok{background:rgba(52,200,128,.1);border:1px solid rgba(52,200,128,.25);color:#34C880}
+.status.err{background:rgba(232,64,64,.08);border:1px solid rgba(232,64,64,.2);color:#E84040}
+button{width:100%;padding:13px;background:#C8F135;color:#080B12;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:.75rem}
+button:hover{background:#d9ff3d}
+.sec{background:#1A2235;border:1px solid #252E42;border-radius:8px;padding:1rem;margin-top:1rem;text-align:left}
+.sec h3{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#5A6680;margin-bottom:.75rem;font-weight:700}
+.row{display:flex;justify-content:space-between;font-size:12px;padding:.3rem 0;border-bottom:1px solid #252E42}
+.row:last-child{border:none}
+.key{color:#8892A8}
+.val{color:#C8F135;font-family:monospace}
+a{color:#C8F135;font-size:13px;display:inline-block;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Admin Password Reset</h1>
+  <p>Use this page to clear any saved admin password and restore the default. Only use this if you cannot log in.</p>
+
+  <div class="status" id="st"></div>
+
+  <button onclick="clearAndReset()">Clear Saved Password &amp; Restore Default</button>
+  <button onclick="showStored()" style="background:#1A2235;color:#EEF2F8;border:1px solid #2E3A52">Show Current Stored Values</button>
+
+  <div class="sec" id="info" style="display:none">
+    <h3>localStorage — Admin Keys</h3>
+    <div id="info-rows"></div>
+  </div>
+
+  <a href="admin-panel.html">← Back to Admin Panel</a>
+</div>
+
+<script>
+function clearAndReset() {
+  // Remove saved password
+  localStorage.removeItem('ms_admin_pw');
+  // Remove auth session so they must log in fresh
+  sessionStorage.removeItem('ap_auth');
+
+  var st = document.getElementById('st');
+  st.className = 'status ok';
+  st.textContent = '✓ Done. Saved password cleared. Default password restored: manifest2026';
+  st.style.display = 'block';
+
+  // Show what remains
+  setTimeout(showStored, 300);
+}
+
+function showStored() {
+  var keys = ['ms_admin_pw','ap_auth','ms_people_v1','ms_events_v1',
+              'ms_clubs_v1','ms_blog_v1','ms_videos_v1','ms_sponsors_v1',
+              'ms_gallery_v1','ms_programs_v1'];
+  var rows = keys.map(function(k) {
+    var val = localStorage.getItem(k);
+    var display = val === null ? '(not set)' : (k === 'ms_admin_pw' ? val : '('+Math.round(val.length/1024)+'KB)');
+    return '<div class="row"><span class="key">'+k+'</span><span class="val">'+display+'</span></div>';
+  }).join('');
+  document.getElementById('info-rows').innerHTML = rows;
+  document.getElementById('info').style.display = 'block';
+}
+</script>
+</body>
+</html>

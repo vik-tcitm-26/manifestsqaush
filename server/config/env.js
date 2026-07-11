@@ -1,0 +1,15 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+export default {
+    PORT: Number(process.env.PORT),
+
+    PG_USER: process.env.PG_USER,
+    PG_PASSWORD: process.env.PG_PASSWORD,
+    PG_HOST: process.env.PG_HOST,
+    PG_PORT: Number(process.env.PG_PORT),
+    PG_DATABASE: process.env.PG_DATABASE,
+
+    JWT_SECRET: process.env.JWT_SECRET
+};

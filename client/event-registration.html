@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Manifest Squash — Building Access. Creating Opportunity. Transforming Lives Through Squash."/><title>Event Registration — Manifest Squash</title><link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-wm">
+      <img src="/assets//images/logo.png" alt="Manifest Squash Logo">
+    </div>
+  </a>
+  <div class="nav-links"><a href="index.html" class="">Home</a><a href="about.html" class="">Our Story</a><a href="network.html" class="">Our Network</a><a href="programs.html" class="">Programs</a><a href="events.html" class="active">Events</a><a href="media.html" class="">Gallery</a><a href="blog.html" class="">Blog</a><a href="join.html" class="">Get Involved</a></div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="join.html" class="nav-cta">Get Involved</a>
+    <button class="burger" id="burger-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob" id="mob-menu"><a href="index.html" onclick="closeMob()">Home</a><a href="about.html" onclick="closeMob()">Our Story</a><a href="network.html" onclick="closeMob()">Our Network</a><a href="programs.html" onclick="closeMob()">Programs</a><a href="events.html" onclick="closeMob()">Events</a><a href="media.html" onclick="closeMob()">Gallery</a><a href="blog.html" onclick="closeMob()">Blog</a><a href="join.html" onclick="closeMob()">Get Involved</a><a href="join.html" class="nav-cta" style="margin-top:1rem;display:block;text-align:center">Get Involved</a></div>
+
+<div class="page-hero" style="padding-bottom:clamp(2rem,4vw,3rem)">
+  <div class="wrap">
+    <div class="eyebrow w reveal">Event Registration</div>
+    <h1 class="reveal d1" id="er-page-title">REGISTER FOR<br><em>THIS SESSION.</em></h1>
+    <p class="page-hero-sub reveal d2" id="er-page-sub">All sessions are free. Equipment provided. Every registration is reviewed and confirmed individually.</p>
+  </div>
+</div>
+
+<section class="section s-deep" style="padding-top:clamp(2rem,4vw,3.5rem);padding-bottom:clamp(3rem,6vw,5rem)">
+  <div class="wrap">
+    <div style="max-width:720px;margin:0 auto">
+
+      <!-- Event summary card -->
+      <div id="er-event-card" style="background:var(--surf);border:1px solid var(--rule);border-radius:var(--r16);padding:1.5rem 2rem;margin-bottom:2rem;border-left:4px solid var(--lime);display:none">
+        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:700;font-family:Syne,sans-serif;margin-bottom:.4rem">Selected Event</div>
+        <div id="er-event-name" style="font-family:Syne,sans-serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:.35rem"></div>
+        <div id="er-event-meta" style="font-size:13px;color:var(--muted)"></div>
+      </div>
+
+      <!-- Tab: Register / Notify Me -->
+      <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:1.75rem" id="er-tabs">
+        <button id="er-tab-reg" onclick="showErTab('reg')" style="padding:.85rem 1.5rem;background:none;border:none;font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:var(--lime);cursor:pointer;border-bottom:2px solid var(--lime);margin-bottom:-1px">Register</button>
+        <button id="er-tab-notify" onclick="showErTab('notify')" style="padding:.85rem 1.5rem;background:none;border:none;font-family:Syne,sans-serif;font-size:13px;font-weight:400;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px">Notify Me</button>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="er-pane-reg">
+        <div class="form-card">
+          <div class="form-head">
+            <h3 style="font-family:Bebas Neue,sans-serif;font-size:1.6rem;letter-spacing:.03em;color:var(--white);margin-bottom:4px">Event Registration</h3>
+            <p style="font-size:13px;color:var(--muted)">Complete the form below. Your registration will be reviewed and confirmed within two working days.</p>
+          </div>
+          <form class="form-grid" id="er-reg-form" onsubmit="submitErReg(event)">
+            <input type="hidden" id="er-hidden-event-id" name="event_id"/>
+            <input type="hidden" id="er-hidden-event-name" name="event_name"/>
+
+            <div class="fg"><label>First Name *</label><input required name="first_name" placeholder="First name"/></div>
+            <div class="fg"><label>Last Name *</label><input required name="last_name" placeholder="Last name"/></div>
+            <div class="fg"><label>Age *</label><input required type="number" name="age" placeholder="Your age" min="6" max="99"/></div>
+            <div class="fg"><label>Phone *</label><input required type="tel" name="phone" placeholder="+1 (000) 000-0000"/></div>
+            <div class="fg s2"><label>Email *</label><input required type="email" name="email" placeholder="your@email.com"/></div>
+            <div class="fg s2"><label>Parent / Guardian Name (required if under 18)</label><input name="guardian" placeholder="Full name of parent or guardian"/></div>
+            <div class="fg"><label>Parent / Guardian Email</label><input type="email" name="guardian_email" placeholder="parent@email.com"/></div>
+            <div class="fg"><label>Parent / Guardian Phone</label><input type="tel" name="guardian_phone"/></div>
+            <div class="fg s2"><label>Experience Level</label>
+              <select name="experience">
+                <option value="">Select&hellip;</option>
+                <option>No experience &mdash; complete beginner</option>
+                <option>Some experience &mdash; played a few times</option>
+                <option>Recreational &mdash; play occasionally</option>
+                <option>Competitive &mdash; play regularly</option>
+              </select>
+            </div>
+            <div class="fg s2"><label>Do you need equipment? (racket, kit)</label>
+              <select name="equipment_needed">
+                <option>Yes &mdash; please provide equipment</option>
+                <option>Racket only</option>
+                <option>No &mdash; I have my own</option>
+              </select>
+            </div>
+            <div class="fg s2"><label>Any additional information</label><textarea name="notes" placeholder="Anything we should know&hellip;"></textarea></div>
+
+            <div class="fg s2">
+              <div style="background:var(--over);border:1px solid var(--rule);border-radius:var(--r8);padding:1.25rem;max-height:180px;overflow-y:auto;margin-bottom:.75rem">
+                <h5 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;font-weight:700;font-family:Syne,sans-serif">Participation Agreement</h5>
+                <p style="font-size:11.5px;color:var(--body);line-height:1.8;margin-bottom:.5rem"><strong>Physical Risk.</strong> Squash involves inherent physical risks. Manifest Squash takes all reasonable precautions but cannot be held liable for injuries arising from participation.</p>
+                <p style="font-size:11.5px;color:var(--body);line-height:1.8;margin-bottom:.5rem"><strong>Conduct.</strong> All participants must treat coaches, volunteers, and fellow participants with respect at all times.</p>
+                <p style="font-size:11.5px;color:var(--body);line-height:1.8"><strong>Data.</strong> Information provided is used solely to manage participation and will not be shared without consent.</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+                  <input type="checkbox" required name="consent_waiver" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--lime)"/>
+                  <span style="font-size:13px;color:var(--body);line-height:1.65">I accept the inherent physical risks of squash participation and understand my registration requires review and confirmation. <strong style="color:var(--white)">(Required)</strong></span>
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+                  <input type="checkbox" required name="consent_data" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--lime)"/>
+                  <span style="font-size:13px;color:var(--body);line-height:1.65">I consent to my information being used by Manifest Squash to manage this registration. <strong style="color:var(--white)">(Required)</strong></span>
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+                  <input type="checkbox" name="consent_photo" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--lime)"/>
+                  <span style="font-size:13px;color:var(--body);line-height:1.65">I consent to photos/videos taken during sessions being used for community purposes. <em>(Optional)</em></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="fg s2"><button type="submit" class="form-submit">Submit Registration</button></div>
+            <div class="fg s2">
+              <div id="er-reg-success" style="display:none;background:rgba(52,200,128,.1);border:1px solid rgba(52,200,128,.25);border-radius:var(--r8);padding:1rem 1.25rem;color:var(--green);font-size:14px;text-align:center">
+                &#10003; Registration received. We will review and confirm your place within two working days.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- NOTIFY ME FORM -->
+      <div id="er-pane-notify" style="display:none">
+        <div class="form-card">
+          <div class="form-head" style="border-left-color:var(--amber)">
+            <h3 style="font-family:Bebas Neue,sans-serif;font-size:1.6rem;letter-spacing:.03em;color:var(--white);margin-bottom:4px">Get Notified</h3>
+            <p style="font-size:13px;color:var(--muted)">We&rsquo;ll contact you when dates and details for this event are confirmed.</p>
+          </div>
+          <form class="form-grid" id="er-notify-form" onsubmit="submitErNotify(event)">
+            <input type="hidden" id="er-notify-event-id" name="event_id"/>
+            <div class="fg"><label>Name *</label><input required name="name" placeholder="Full name"/></div>
+            <div class="fg"><label>Email *</label><input required type="email" name="email" placeholder="your@email.com"/></div>
+            <div class="fg s2"><label>Phone</label><input type="tel" name="phone" placeholder="Optional"/></div>
+            <div class="fg s2">
+              <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding-top:4px">
+                <input type="checkbox" required name="consent" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--lime)"/>
+                <span style="font-size:13px;color:var(--body);line-height:1.65">I consent to my contact details being stored by Manifest Squash to follow up on this notification request. <strong style="color:var(--white)">(Required)</strong></span>
+              </label>
+            </div>
+            <div class="fg s2"><button type="submit" class="form-submit" style="background:var(--amber)">Notify Me When Available</button></div>
+            <div class="fg s2">
+              <div id="er-notify-success" style="display:none;background:rgba(52,200,128,.1);border:1px solid rgba(52,200,128,.25);border-radius:var(--r8);padding:1rem;color:var(--green);font-size:14px;text-align:center">
+                &#10003; You&rsquo;re on the list. We&rsquo;ll be in touch when this event is confirmed.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Back link -->
+      <div style="margin-top:2rem;text-align:center">
+        <a href="events.html" style="font-size:13px;color:var(--muted)">&larr; Back to all events</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="sponsor-ribbon"><div class="wrap"><div class="sp-ribbon-inner">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+    <span class="sp-ribbon-lbl">Sponsors</span>
+    <div id="sponsor-logos"><span style="font-size:13px;color:var(--muted);font-style:italic">Sponsor slots available &mdash; <a href="join.html#sponsorship" style="color:var(--lime)">Become a Sponsor</a></span></div>
+  </div>
+  <a href="join.html#sponsorship" class="sp-ribbon-cta">Become a Sponsor &rarr;</a>
+</div></div></div>
+<footer><div class="wrap">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="ft-logo">
+        <img src="assets/images/logo.png" alt="Manifest Squash Logo" style="height:100px">
+      </div>
+      <p>Building Access. Creating Opportunity. Transforming Lives Through Squash.</p>
+      <p class="ft-legal">Manifest Squash is a community initiative focused on underserved youth. Not a registered funding organisation. All participation is voluntary and non-binding.</p>
+    </div>
+    <div><div class="fc-head">Initiative</div><div class="fc-links"><a href="about.html">Our Story</a><a href="about.html#mission">Mission</a><a href="about.html#values">Values</a><a href="about.html#why">Why Squash</a></div></div>
+    <div><div class="fc-head">Community</div><div class="fc-links"><a href="network.html">Coaches</a><a href="network.html#volunteers">Volunteers</a><a href="network.html#clubs">Partner Clubs</a><a href="network.html#sponsors">Sponsors</a></div></div>
+    <div><div class="fc-head">Programs</div><div class="fc-links"><a href="programs.html">All Programs</a><a href="events.html">Events</a><a href="media.html">Gallery</a><a href="blog.html">Blog</a></div></div>
+    <div><div class="fc-head">Connect</div><div class="fc-links"><a href="join.html">Get Involved</a><a href="join.html#sponsorship">Become a Sponsor</a><a href="admin-panel.html">Admin Panel</a><a href="mailto:contact@manifestsquash.org">contact@manifestsquash.org</a></div></div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">&copy; 2026 Manifest Squash Initiative. All rights reserved.</span>
+    <span class="ft-badge">BUILDING ACCESS. CREATING OPPORTUNITY.</span>
+  </div>
+</div></footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',scrollY>60);});
+function closeMob(){document.getElementById('mob-menu').classList.remove('open');}
+document.getElementById('burger-btn').addEventListener('click',function(){document.getElementById('mob-menu').classList.toggle('open');});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+var _ro=new IntersectionObserver(function(entries){entries.forEach(function(n){if(n.isIntersecting)n.target.classList.add('visible');});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){_ro.observe(el);});
+function switchTab(g,p,id){document.querySelectorAll('.'+g).forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.'+p).forEach(function(x){x.classList.remove('active');});event.currentTarget.classList.add('active');document.getElementById(id).classList.add('active');}
+function handleForm(e,sid,fid){
+  e.preventDefault();
+  var dest=localStorage.getItem('fml_'+fid)||'contact@manifestsquash.org';
+  var fd=new FormData(e.target),body='Form: '+fid+'\n\n';
+  fd.forEach(function(v,k){if(typeof v==='string')body+=k+': '+v+'\n';});
+  window.location.href='mailto:'+dest+'?subject=Manifest+Squash+—+'+encodeURIComponent(fid.replace(/-/g,' '))+'&body='+encodeURIComponent(body);
+  setTimeout(function(){e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(function(el){el.disabled=true;});var s=document.getElementById(sid);if(s)s.style.display='block';},400);
+}
+function saveEmail(fid){var v=document.getElementById('em_'+fid).value.trim();if(v){localStorage.setItem('fml_'+fid,v);var b=document.getElementById('em_save_'+fid);if(b){b.textContent='Saved ✓';setTimeout(function(){b.textContent='Save';},2000);}}}
+window.addEventListener('load',function(){
+  ['player','coach','club','volunteer','equipment','general','sponsor'].forEach(function(id){var saved=localStorage.getItem('fml_'+id);var el=document.getElementById('em_'+id);if(el&&saved)el.value=saved;});
+  try{
+    var sp=ManifestCMS.sponsors.getAll();
+    var vis=sp.filter(function(s){return s.visible!==false&&s.showRibbon!==false;});
+    var el=document.getElementById('sponsor-logos');
+    if(el&&vis.length){el.innerHTML=vis.map(function(s){return s.logo?'<img src="'+s.logo+'" alt="'+s.name+'" title="'+s.name+'" style="height:24px;object-fit:contain;opacity:.6;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6"/>':'<span style="font-size:13px;font-weight:600;color:var(--mid);font-family:Syne,sans-serif">'+s.name+'</span>';}).join('');}
+  }catch(e){}
+});
+function openModal(html){document.getElementById('modal-body').innerHTML=html;document.getElementById('modal-ov').classList.add('open');}
+function closeModal(){document.getElementById('modal-ov').classList.remove('open');}
+document.getElementById('modal-ov').addEventListener('click',function(e){if(e.target===document.getElementById('modal-ov'))closeModal();});
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function reReveal(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){_ro.observe(el);});}
+</script>
+<script>
+// Read event details from URL params
+var params = new URLSearchParams(window.location.search);
+var eventId    = params.get('id') || '';
+var eventTitle = decodeURIComponent(params.get('title') || '');
+var eventMeta  = decodeURIComponent(params.get('meta') || '');
+var mode       = params.get('mode') || 'reg'; // 'reg' or 'notify'
+
+// Populate page
+if (eventTitle) {
+  var card = document.getElementById('er-event-card');
+  if (card) card.style.display = 'block';
+  var nameEl = document.getElementById('er-event-name');
+  if (nameEl) nameEl.textContent = eventTitle;
+  var metaEl = document.getElementById('er-event-meta');
+  if (metaEl) metaEl.textContent = eventMeta;
+  var titleEl = document.getElementById('er-page-title');
+  if (titleEl) titleEl.innerHTML = 'REGISTER FOR<br><em>' + eventTitle.toUpperCase() + '</em>';
+  var hidId = document.getElementById('er-hidden-event-id');
+  if (hidId) hidId.value = eventId;
+  var hidName = document.getElementById('er-hidden-event-name');
+  if (hidName) hidName.value = eventTitle;
+  var notifyId = document.getElementById('er-notify-event-id');
+  if (notifyId) notifyId.value = eventId;
+}
+
+// Show correct tab based on mode param
+showErTab(mode);
+
+function showErTab(tab) {
+  var regTab    = document.getElementById('er-tab-reg');
+  var notifyTab = document.getElementById('er-tab-notify');
+  var regPane   = document.getElementById('er-pane-reg');
+  var notifyPane = document.getElementById('er-pane-notify');
+  if (tab === 'reg') {
+    if (regTab)     { regTab.style.color = 'var(--lime)'; regTab.style.fontWeight = '700'; regTab.style.borderBottomColor = 'var(--lime)'; }
+    if (notifyTab)  { notifyTab.style.color = 'var(--muted)'; notifyTab.style.fontWeight = '400'; notifyTab.style.borderBottomColor = 'transparent'; }
+    if (regPane)    regPane.style.display = 'block';
+    if (notifyPane) notifyPane.style.display = 'none';
+  } else {
+    if (notifyTab)  { notifyTab.style.color = 'var(--lime)'; notifyTab.style.fontWeight = '700'; notifyTab.style.borderBottomColor = 'var(--lime)'; }
+    if (regTab)     { regTab.style.color = 'var(--muted)'; regTab.style.fontWeight = '400'; regTab.style.borderBottomColor = 'transparent'; }
+    if (regPane)    regPane.style.display = 'none';
+    if (notifyPane) notifyPane.style.display = 'block';
+  }
+}
+
+function submitErReg(e) {
+  e.preventDefault();
+  var dest = localStorage.getItem('fml_events') || 'contact@manifestsquash.org';
+  var fd = new FormData(e.target);
+  var body = 'Event Registration\n\n';
+  fd.forEach(function(v, k) { if (typeof v === 'string') body += k + ': ' + v + '\n'; });
+  window.location.href = 'mailto:' + dest
+    + '?subject=' + encodeURIComponent('Event Registration — ' + (fd.get('event_name') || eventTitle))
+    + '&body=' + encodeURIComponent(body);
+  setTimeout(function() {
+    e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(function(el) { el.disabled = true; });
+    var s = document.getElementById('er-reg-success');
+    if (s) s.style.display = 'block';
+  }, 400);
+}
+
+function submitErNotify(e) {
+  e.preventDefault();
+  var dest = localStorage.getItem('fml_events') || 'contact@manifestsquash.org';
+  var fd = new FormData(e.target);
+  var body = 'Event Notification Request\n\nevent: ' + eventTitle + '\nname: ' + fd.get('name') + '\nemail: ' + fd.get('email') + '\nphone: ' + (fd.get('phone') || '') + '\n';
+  window.location.href = 'mailto:' + dest
+    + '?subject=' + encodeURIComponent('Notification Request — ' + eventTitle)
+    + '&body=' + encodeURIComponent(body);
+  setTimeout(function() {
+    e.target.querySelectorAll('input,button[type=submit]').forEach(function(el) { el.disabled = true; });
+    var s = document.getElementById('er-notify-success');
+    if (s) s.style.display = 'block';
+  }, 400);
+}
+</script>
+</body>
+</html>
