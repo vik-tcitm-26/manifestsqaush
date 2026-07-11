@@ -11,17 +11,26 @@ import {
 
 import { getAll,getById,create,update,updateVisibility,updateSortOrder,remove, } from "../controllers/sponsors.controller.js";
 import createUploadFactory from "../factories/upload.factory.js";
+import createRouteUpload from "../factories/routeUpload.factory.js";
 
-const uploadSponsors = createUploadFactory({
+
+const sponsorUpload = createRouteUpload({
     type: "images",
     folder: "sponsors",
     fields: [
-        {
-            name: "logo",
-            maxCount: 1,
-        },
+        "logo",
     ],
 });
+// const uploadSponsors = createUploadFactory({
+//     type: "images",
+//     folder: "sponsors",
+//     fields: [
+//         {
+//             name: "logo",
+//             maxCount: 1,
+//         },
+//     ],
+// });
 
 
 
@@ -33,12 +42,14 @@ router.get("/:id", getById);
 
 router.post(
     "/",
+    ...sponsorUpload,
     validate(createSponsorsSchema),
     create
 );
 
 router.put(
     "/:id",
+    ...sponsorUpload,
     validate(updateSponsorsSchema),
     update
 );
@@ -58,13 +69,6 @@ router.patch(
     "/:id/sort-order",
     validate(sortOrderSchema),
     updateSortOrder
-);
-
-router.post(
-    "/",
-    uploadSponsors,
-    validate(createSponsorsSchema),
-    create
 );
 
 

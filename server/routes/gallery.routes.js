@@ -18,18 +18,28 @@ import {
     updateSortOrder,
 } from "../controllers/gallery.controller.js";
 import createUploadFactory from "../factories/upload.factory.js";
+import createRouteUpload from "../factories/routeUpload.factory.js";
 
 
-const uploadGallery = createUploadFactory({
+
+const galleryUpload = createRouteUpload({
     type: "images",
     folder: "gallery",
     fields: [
-        {
-            name: "image",
-            maxCount: 1,
-        },
+        "src",
     ],
 });
+
+// const uploadGallery = createUploadFactory({
+//     type: "images",
+//     folder: "gallery",
+//     fields: [
+//         {
+//             name: "image",
+//             maxCount: 1,
+//         },
+//     ],
+// });
 
 const router = Router();
 
@@ -39,12 +49,14 @@ router.get("/:id", getById);
 
 router.post(
     "/",
+    ...galleryUpload,
     validate(createGallerySchema),
     create
 );
 
 router.put(
     "/:id",
+    ...galleryUpload,
     validate(updateGallerySchema),
     update
 );
@@ -66,12 +78,12 @@ router.patch(
     updateSortOrder
 );
 
-router.post(
-    "/",
-    uploadGallery,
-    validate(createGallerySchema),
-    create
-);
+// router.post(
+//     "/",
+//     uploadGallery,
+//     validate(createGallerySchema),
+//     create
+// );
 
 export default router;
 
